@@ -23,6 +23,14 @@ Cordova-specific gotchas worth flagging:
 - Camera permission: iOS requires `NSCameraUsageDescription` in the app's `Info.plist` (or via `<config-file>` in `config.xml`); Android's `CAMERA` permission is declared by the plugin automatically and must be requested at runtime if your minSdkVersion targets API 23+.
 - `Scandit.DataCaptureContext.initialize(licenseKey)` returns the singleton context; do not construct multiple contexts.
 
+## iOS dependencies with CocoaPods
+
+From 8.7.0 the Cordova core plugin adds both sources automatically. Run `cordova prepare ios` and verify `platforms/ios/Podfile`.
+
+Before 8.7.0, add missing sources manually at the top of that file, preserving existing sources. After plugin or platform changes, `cordova prepare ios` can regenerate the Podfile. Check it again and reapply any missing entries before running `pod install --repo-update` in `platforms/ios`.
+
+The sources are `source 'https://github.com/Scandit/scandit-cocoapods-specs.git'` and `source 'https://cdn.cocoapods.org/'`. If a version is missing, confirm that the plugin requests a published pod version. Correct an invalid pin with the user before regenerating the Podfile. For a published version, run `pod repo update` and retry `pod install` in the Podfile directory. Skip this for Swift Package Manager.
+
 ## Product Guidance
 
 Apply these rules whenever the user is making a design decision, not just an API question. They reflect how Scandit recommends Label Capture be integrated.

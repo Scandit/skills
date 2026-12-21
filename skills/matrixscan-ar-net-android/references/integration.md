@@ -475,7 +475,7 @@ All three types take only the `Barcode` in the constructor (no `Context`).
 
 `BarcodeArPopoverAnnotationButton(ScanditIcon icon, string text)`: `Text` (get), `TextSize` (get/set), `Typeface` (get/set), `TextColor` (get/set), `Enabled` (get/set), `Icon` (get).
 
-**`BarcodeArResponsiveAnnotation`** — switches between two `BarcodeArInfoAnnotation` variations based on the barcode's on-screen size. Constructor takes only `Barcode` plus the close-up and far-away annotations (each may be `null`):
+**`BarcodeArResponsiveAnnotation` legacy overload** — switches between two `BarcodeArInfoAnnotation` variations based on the barcode's on-screen size. The legacy constructor takes `Barcode` plus the close-up and far-away annotations (each may be `null`):
 
 ```csharp
 using Scandit.DataCapture.Barcode.Ar.UI.Annotations;

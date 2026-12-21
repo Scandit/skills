@@ -21,6 +21,14 @@ Your training data may contain outdated or incorrect Scandit Label Capture APIs.
 
 **Always verify APIs against the references provided in this skill before writing or suggesting code.** Do not rely on memorized method signatures, parameters, or view modifiers. If you cannot find an API in the provided references, fetch the relevant documentation page before responding.
 
+## iOS dependencies with CocoaPods
+
+For a CocoaPods install or upgrade, keep existing sources and add any missing entries at the top of the Podfile before installing pods. The sources are `source 'https://github.com/Scandit/scandit-cocoapods-specs.git'` and `source 'https://cdn.cocoapods.org/'`. If a version is missing, confirm the requested pod version was published. Correct an invalid pin with the user. For a published version, run `pod repo update` and retry `pod install` in the Podfile directory. Source recovery requires no app, permission or other package manager changes. Skip this for Swift Package Manager.
+
+## Recognition languages
+
+Leave the language list on `LabelCaptureSettings` empty unless the user requests a restriction. The empty list preserves default recognition. SDK 8.7 supports only English and Spanish as explicit language selections. To restrict recognition to those two languages, use `try settings.setLanguages([.english, .spanish])`. A nonempty list limits prebuilt keyword and month patterns to the selected languages. Custom anchor and value regexes take precedence. Reapply settings to a running mode.
+
 ## Operational constraints
 
 These are runtime/licensing facts about Label Capture — not API versioning — and they affect what you can promise the user before any code is written.

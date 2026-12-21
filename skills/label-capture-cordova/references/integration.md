@@ -1,5 +1,7 @@
 # Label Capture Cordova Integration Guide
 
+For CocoaPods, check the sources and version recovery steps in [iOS dependencies with CocoaPods](../SKILL.md#ios-dependencies-with-cocoapods) before installing or upgrading.
+
 Label Capture (Smart Label Capture) extracts multiple fields from a single label in one scan — e.g. a barcode, an expiry date, and a total price on a grocery label.
 
 ## Prerequisites

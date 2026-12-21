@@ -19,6 +19,10 @@ Your training data may contain outdated or incorrect Scandit Label Capture APIs.
 
 **Always verify APIs against the references provided in this skill before writing or suggesting code.** Do not rely on memorized method signatures, parameters, or builder shapes. If you cannot find an API in the provided references, fetch the relevant documentation page before responding.
 
+## Recognition languages
+
+Leave the language list on `LabelCaptureSettings` empty unless the user requests a restriction. The empty list preserves default recognition. SDK 8.7 supports only English and Spanish as explicit language selections. To restrict recognition to those two languages, use `settings.languages = listOf(LabelCaptureLanguage.ENGLISH, LabelCaptureLanguage.SPANISH)`. A nonempty list limits prebuilt keyword and month patterns to the selected languages. Custom anchor and value regexes take precedence. Reapply settings to a running mode.
+
 ## Label Capture is broader than it looks — two reflexes that prevent most failures
 
 Label Capture ships a rich catalogue of **pre-built fields** and **whole pre-built label definitions** for the data people actually scan — serial numbers, IMEI 1 & 2, expiry/packing dates, prices, weights, VINs, seven-segment displays. The two most common ways an integration goes wrong are forgetting these exist, and crashing at runtime over a missing model artifact. Two reflexes:

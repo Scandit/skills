@@ -22,6 +22,20 @@ Cordova-specific gotchas worth flagging:
 - `BarcodeCapture` requires a visible **DataCaptureView** to render the camera preview. Unlike SparkScan, there is no native overlay — the `DataCaptureView` is mounted into an HTML element via `view.connectToElement(...)`, and the `BarcodeCaptureOverlay` is added on top of that view to draw recognized barcodes. Forgetting either step is the most common reason "scanning works but I see nothing".
 - Inside the `didScan` callback, disable the mode (`barcodeCapture.isEnabled = false`) before doing any UI work that takes more than a frame — the listener blocks frame processing while it runs, so long-running work there freezes the camera and may cause duplicate scans.
 
+## iOS dependencies with CocoaPods
+
+From 8.7.0 the Cordova core plugin adds both sources automatically. Run `cordova prepare ios` and verify `platforms/ios/Podfile`.
+
+Before 8.7.0, add missing sources manually at the top of that file, preserving existing sources. After plugin or platform changes, `cordova prepare ios` can regenerate the Podfile. Check it again and reapply any missing entries before running `pod install --repo-update` in `platforms/ios`.
+
+The sources are `source 'https://github.com/Scandit/scandit-cocoapods-specs.git'` and `source 'https://cdn.cocoapods.org/'`. If a version is missing, confirm that the plugin requests a published pod version. Correct an invalid pin with the user before regenerating the Podfile. For a published version, run `pod repo update` and retry `pod install` in the Podfile directory. Skip this for Swift Package Manager.
+
+## Barcode Capture updates (8.7)
+
+Pass a plain listener object implementing the `AdaptiveRecognitionServiceListener` interface to `Scandit.BarcodeCapture` with `addAdaptiveRecognitionServiceListener`. Detach the same instance with `removeAdaptiveRecognitionServiceListener`. Keep the regular scanning listener for results. Await registration and removal.
+
+For Han Xin Code enable `Scandit.Symbology.HanXin`.
+
 ## Intent Routing
 
 Based on the user's request, load the appropriate reference file before responding:

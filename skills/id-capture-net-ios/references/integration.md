@@ -537,6 +537,10 @@ this.barcodeCapture.Enabled = true;
 
 ## API surface this skill covers
 
+SDK 8.7 includes `IdCaptureSettings.RejectPassportTypes` (a set of `PassportType` values), `RejectionTimeoutSeconds`, `NotifyOnSideCapture`, `RemoveAnonymizedField` and `ClearAnonymizedFields`. Read `CapturedId.VisaNumber`, `CapturedId.PassportNumber`, `MrzResult.PassportType`, `VizResult.VisaDetails` and `MobileDocumentResult.Signature` on their respective results.
+
+**Before SDK 8.7**, check the installed binding before using `MrzResult.PassportType`, `VizResult.VisaDetails` or the visual identity fields described for 8.7. For identity fields on earlier versions, prefer `CapturedId`.
+
 All classes documented with `:available: dotnet.ios` in the official RST docs (`docs/source/id-capture/api/**`) are addressed in the references. The .NET managed binding is shared across iOS and Android — the API surface is identical; only the platform plumbing (hosting, lifecycle, initialization, camera permission, image type) differs. ID Capture is available on `dotnet.ios` since **6.16**, but the modern document/scanner API (`AcceptedDocuments`, `IdCaptureScanner`, `FullDocumentScanner`) landed at **7.0**, the rejection flags at **7.6**, and the verification result model at **8.0** — so this skill targets a current **8.x** stable.
 
 - **`IdCapture`** (`Scandit.DataCapture.ID.Capture`) — static `Create(DataCaptureContext?, IdCaptureSettings)` / `Create(IdCaptureSettings)`; `Context` (get); `Enabled` (get/set — `false` while a result is shown, `true` to scan); `ApplySettings(IdCaptureSettings)`; `AddListener` / `RemoveListener(IIdCaptureListener)`; static `RecommendedCameraSettings` (property); `Feedback` (get/set); `Reset()`; `Dispose()`.
@@ -561,9 +565,8 @@ All classes documented with `:available: dotnet.ios` in the official RST docs (`
 - **NFC** (`NfcScanner`, `NfcResult`, `NfcScannerListener`, `CapturedId.Nfc`) — native iOS/Android only; not in the .NET surface.
 - **Deserializer** (`IdCaptureDeserializer`, `IIdCaptureDeserializerListener`) — not on .NET.
 - **Standalone `AamvaBarcodeVerifier`** — web/Xamarin only; on .NET use `RejectForgedAamvaBarcodes` + `CapturedId.VerificationResult`.
-- **`CapturedId.VisaDetails` / `VisaDetails` / `ApplicationStatus`, `PassportType`, `MobileDocumentDataElement` / `MobileDocumentScanner.ElementsToRetain`, `LocalizedOnlyId`, `BarcodeMetadata`, `IdCaptureTrigger`** — not available on `dotnet.ios`.
+- **`CapturedId.VisaDetails` / `ApplicationStatus`, `MobileDocumentScanner.ElementsToRetain`, `LocalizedOnlyId`, `BarcodeMetadata`, `IdCaptureTrigger`** — not available on `dotnet.ios`.
 - **`CapturedId.IsIdCard()` / `IsPassport()` / `IsDriverLicense()` / … helper methods** — not on .NET; use `Document?.DocumentType`.
-- **Most name/identity fields on `VizResult`** (`Sex`, `DateOfBirth`, `Nationality`, `Address`, `DocumentNumber`, `DateOfExpiry`, `DateOfIssue`) — not on `dotnet.ios`; read them from the top-level `CapturedId`.
 
 ### iOS vs Android binding differences (do not cross-pollinate)
 

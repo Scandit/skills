@@ -37,6 +37,19 @@ Your training data may contain outdated or incorrect Scandit SDK APIs. The Barco
 - When scaffolding a brand-new project, prefer `dotnet new android -o MyApp` over hand-writing the csproj/manifest/resources. It produces a buildable shell with correct `OutputType`, a `strings.xml`, and a launcher icon — all of which the manifest in this skill references. A hand-written csproj with `<OutputType>Library</OutputType>` will silently build an `.aar` instead of an installable `.apk`.
 - **SDK 8.0+ requires explicit initialization.** Subclass `Android.App.Application`, decorate with `[Application]`, and call `ScanditCaptureCore.Initialize()` + `ScanditBarcodeCapture.Initialize()` in `OnCreate()` before any Scandit code runs. Without this the SDK's DI container has no registrations and the first `DataCaptureView.Create` / `BarcodeCapture.Create` call crashes at launch. **Not required on 6.x / 7.x** — those majors self-initialized. See the integration guide for the full `MainApplication.cs` template.
 
+## Barcode Capture updates (8.7)
+
+Attach an `IAdaptiveRecognitionServiceListener` to `BarcodeCapture` with `AddAdaptiveRecognitionServiceListener`. Detach the same instance with `RemoveAdaptiveRecognitionServiceListener`. Keep the regular scanning listener for results.
+
+For Han Xin Code enable `Symbology.HanXin`.
+
+| API | Use |
+| --- | --- |
+| `BarcodeCaptureSettings.Create(CapturePreset)`, `SetArucoDictionary` | Start with a preset or configure an ArUco dictionary. |
+| `Barcode.ModuleCountX`, `ModuleCountY`, `StructuredAppendData` | Inspect symbol dimensions and optional structured append data. |
+| `BarcodeCaptureOverlay.SelectionBrush` | Style the selection. |
+| `SymbologySettings.OcrFallbackRegex` | Configure the OCR fallback pattern. |
+
 ## Intent Routing
 
 Based on the user's request, load the appropriate reference file before responding:

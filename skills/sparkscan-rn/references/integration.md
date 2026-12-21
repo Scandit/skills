@@ -1,5 +1,7 @@
 # SparkScan React Native Integration Guide
 
+For CocoaPods, check the sources and version recovery steps in [iOS dependencies with CocoaPods](../SKILL.md#ios-dependencies-with-cocoapods) before installing or upgrading.
+
 SparkScan is a pre-built scanning UI for high-volume single-scanning workflows. In React Native it is a component (`<SparkScanView>`) that wraps your screen. The scanning controls (floating trigger button, toolbar, mini preview, toasts) render as a native view on top of the children, so users scan barcodes without leaving the current screen.
 
 > **Language note**: Examples below use TypeScript (`.tsx`) because it is the default for React Native templates. For plain JavaScript projects, drop the type annotations and keep the same imports and structure.

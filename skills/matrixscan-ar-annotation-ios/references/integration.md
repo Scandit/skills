@@ -25,7 +25,7 @@ MatrixScan AR provides these concrete annotation types. All implement `BarcodeAr
 | `BarcodeArStatusIconAnnotation` | An icon (optionally with short text) that expands/collapses on tap. Good for compact status indicators. |
 | `BarcodeArInfoAnnotation` | A structured info card with optional header, body components, and footer. Good for rich details. Has its own tap delegate. |
 | `BarcodeArPopoverAnnotation` | A popover with one or more buttons. Good for actionable options tied to a barcode. Has its own tap delegate. |
-| `BarcodeArResponsiveAnnotation` | A wrapper around close-up and far-away `BarcodeArInfoAnnotation` instances that switches based on how much of the screen the barcode occupies. Either side may be `nil` — pass only close-up (or only far-away) to show the annotation at one range and nothing at the other. Good for different detail levels at different distances. |
+| `BarcodeArResponsiveAnnotation` | In the legacy initializer, a wrapper around close-up and far-away `BarcodeArInfoAnnotation` instances that switches based on how much of the screen the barcode occupies. Either side may be `nil` — pass only close-up (or only far-away) to show the annotation at one range and nothing at the other. Good for different detail levels at different distances. |
 
 If the user hasn't specified a preference, ask what fits — the right choice is UX-driven, not technical.
 

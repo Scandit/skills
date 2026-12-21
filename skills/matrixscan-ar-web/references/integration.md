@@ -715,9 +715,9 @@ barcodeArView.annotationProvider = {
 
 ### BarcodeArResponsiveAnnotation
 
-Switches between two `BarcodeArInfoAnnotation` variants based on barcode size relative to the screen.
+On SDK 8.7+, use `BarcodeArResponsiveAnnotation.create(barcode, annotationsByThreshold)` for multiple ranges. Each upper bound can select a different annotation type or `null`. See [the Web skill](../SKILL.md) for threshold selection and nesting rules.
 
-> **Important**: `BarcodeArResponsiveAnnotation.threshold` is a **static property** — set it BEFORE calling `BarcodeArResponsiveAnnotation.create()`.
+The deprecated two-range overload accepts any non-nested `BarcodeArAnnotation` or `null` in either slot. The example below uses two info annotations. Set the static `BarcodeArResponsiveAnnotation.threshold` before calling this overload.
 
 ```typescript
 import {

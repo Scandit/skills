@@ -1,5 +1,7 @@
 # MatrixScan AR React Native Integration Guide
 
+For CocoaPods, check the sources and version recovery steps in [iOS dependencies with CocoaPods](../SKILL.md#ios-dependencies-with-cocoapods) before installing or upgrading.
+
 MatrixScan AR (API name: `BarcodeAr*`) is a multi-barcode AR mode that tracks all barcodes in view simultaneously and overlays highlights and annotations on each one in real time. In React Native it is rendered through a `<BarcodeArView>` component that wraps your screen content. AR overlays appear on top of the children; the children render under the native AR layer.
 
 > **Language note**: Examples below use TypeScript (`.tsx`) because it is the default for React Native templates. For plain JavaScript projects, drop the type annotations and keep the same imports and structure.
@@ -610,7 +612,9 @@ const annotationProvider: BarcodeArAnnotationProvider = {
 
 ### BarcodeArResponsiveAnnotation (SDK 8.2+)
 
-Switches between two `BarcodeArInfoAnnotation` variants based on barcode size relative to the screen — useful for showing dense info when close-up and minimal info when far away.
+On SDK 8.7+, use `new BarcodeArResponsiveAnnotation(barcode, annotationsByThreshold)` for multiple ranges. See [responsive annotations](../SKILL.md#responsive-annotations-87) for threshold selection and tap handling.
+
+The legacy example below uses two ranges. Each slot accepts a `BarcodeArInfoAnnotation` or `null`.
 
 ```tsx
 import {

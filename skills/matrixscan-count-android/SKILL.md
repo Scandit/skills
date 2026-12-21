@@ -50,6 +50,10 @@ does not exist on `BarcodeCountSettings`; don't invent it, and say so if asked. 
 per-barcode highlight icons, and cluster expectation status are all supported and covered in the
 references.
 
+## Adaptive recognition (8.7)
+
+Attach an `AdaptiveRecognitionServiceListener` to `BarcodeCount` with `addAdaptiveRecognitionServiceListener`. Detach the same instance with `removeAdaptiveRecognitionServiceListener`. Keep the regular scanning listener for results.
+
 ## Scope
 
 This skill is scoped to the **MatrixScan Count counting workflow**: `DataCaptureContext`, the

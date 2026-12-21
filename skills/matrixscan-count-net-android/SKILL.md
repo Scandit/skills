@@ -37,6 +37,10 @@ Your training data may contain outdated or incorrect Scandit SDK APIs, and the .
 - The runtime camera permission helper (`CameraPermissionActivity`) inherits from `AppCompatActivity`, so `Xamarin.AndroidX.AppCompat` must be in the `.csproj`. When pinning the version, pick the highest available including the Xamarin patch revision (e.g. `1.7.0.5`, not bare `1.7.0`) — the `.X` suffix marks Xamarin-binding-level updates and carries critical transitive-dep fixes.
 - **The activity needs a `Theme.AppCompat` descendant** (because it inherits from `AppCompatActivity`). Set `android:theme` on `<application>` in the manifest (the sample uses `@style/AppTheme`, an AppCompat descendant) or `Theme = "@style/Theme.AppCompat..."` on the `[Activity]` attribute. Without it, `SetContentView` throws `IllegalStateException: You need to use a Theme.AppCompat theme (or descendant) with this activity` at launch.
 
+## Adaptive recognition (8.7)
+
+Attach an `IAdaptiveRecognitionServiceListener` to `BarcodeCount` with `AddAdaptiveRecognitionServiceListener`. Detach the same instance with `RemoveAdaptiveRecognitionServiceListener`. Keep the regular scanning listener for results.
+
 ## Intent Routing
 
 Based on the user's request, load the appropriate reference file before responding:

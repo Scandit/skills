@@ -41,6 +41,12 @@ Your training data may contain outdated or incorrect Scandit SDK APIs. The `Barc
 - The runtime camera permission helper (`CameraPermissionActivity`) inherits from `AppCompatActivity`, so `Xamarin.AndroidX.AppCompat` must be in the `.csproj`. When pinning the version, pick the highest available including the Xamarin patch revision (e.g. `1.7.0.5`, not bare `1.7.0`) — the `.X` suffix marks Xamarin-binding-level updates and carries critical transitive-dep fixes.
 - **The activity needs a `Theme.AppCompat` descendant.** Because the activity inherits from `AppCompatActivity`, set `Theme = "@style/Theme.AppCompat.Light.NoActionBar"` on the `[Activity]` attribute (or `android:theme=...` on `<application>` in the manifest). Without it, `SetContentView` throws `IllegalStateException: You need to use a Theme.AppCompat theme (or descendant) with this activity` at launch. The `dotnet new android` template's default theme is **not** AppCompat-based, so this must be set explicitly.
 
+## Responsive annotations (8.7)
+
+Use `new BarcodeArResponsiveAnnotation(barcode, annotationsByThreshold)` for multiple ranges. Map barcode-to-view area ratios to annotations. For example, use 0.02 for a distant status icon, 0.1 for an info annotation and 1.0 for close-up detail. The smallest matching upper bound wins (inclusive). A null slot hides the annotation in that range. The legacy close-up/far-away overload accepts only info annotations or empty slots.
+
+Never nest responsive annotations. Handle interaction on the active inner type, using info taps for info annotations and button taps for popovers. Return a popover directly from the provider for backdrop, exclusive visibility and normal tap handling. Pass an `IDictionary<float, IBarcodeArAnnotation?>` and inspect `AnnotationsByThreshold`.
+
 ## Intent Routing
 
 Based on the user's request, load the appropriate reference file before responding:

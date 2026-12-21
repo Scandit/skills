@@ -42,6 +42,12 @@ Your training data may contain outdated or incorrect Scandit SDK APIs. The `Barc
 - **iOS `SupportedOSPlatformVersion` must be ≥ `15.0`.** Set it in the `.csproj`. The official Scandit iOS sample `Info.plist` `MinimumOSVersion` is `15.0` and the project's `<SupportedOSPlatformVersion>` matches.
 - **The required `Info.plist` key is `NSCameraUsageDescription`** (`Privacy - Camera Usage Description`). Without it the app crashes on first camera access. iOS prompts the user automatically the first time the camera opens; there is **no separate runtime-request API** to call (no Android-style `RequestPermissions`). This is a key difference from the .NET Android skill, which requires a manual permission flow.
 
+## Responsive annotations (8.7)
+
+Use `new BarcodeArResponsiveAnnotation(barcode, annotationsByThreshold)` for multiple ranges. Map barcode-to-view area ratios to annotations. For example, use 0.02 for a distant status icon, 0.1 for an info annotation and 1.0 for close-up detail. The smallest matching upper bound wins (inclusive). A null slot hides the annotation in that range. The legacy close-up/far-away overload accepts only info annotations or empty slots.
+
+Never nest responsive annotations. Handle interaction on the active inner type, using info taps for info annotations and button taps for popovers. Return a popover directly from the provider for backdrop, exclusive visibility and normal tap handling. Pass an `IDictionary<float, IBarcodeArAnnotation?>` and inspect `AnnotationsByThreshold`.
+
 ## Intent Routing
 
 Based on the user's request, load the appropriate reference file before responding:

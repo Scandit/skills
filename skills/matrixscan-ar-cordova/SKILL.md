@@ -25,6 +25,20 @@ Cordova-specific gotchas worth flagging:
 - Highlight and annotation providers return `Promise<BarcodeArHighlight | null>` and `Promise<BarcodeArAnnotation | null>` respectively — make the methods `async` or return a Promise explicitly.
 - After changing plugin versions, run `cordova prepare` (and reinstall the platform if needed) to propagate the new native artifacts.
 
+## iOS dependencies with CocoaPods
+
+From 8.7.0 the Cordova core plugin adds both sources automatically. Run `cordova prepare ios` and verify `platforms/ios/Podfile`.
+
+Before 8.7.0, add missing sources manually at the top of that file, preserving existing sources. After plugin or platform changes, `cordova prepare ios` can regenerate the Podfile. Check it again and reapply any missing entries before running `pod install --repo-update` in `platforms/ios`.
+
+The sources are `source 'https://github.com/Scandit/scandit-cocoapods-specs.git'` and `source 'https://cdn.cocoapods.org/'`. If a version is missing, confirm that the plugin requests a published pod version. Correct an invalid pin with the user before regenerating the Podfile. For a published version, run `pod repo update` and retry `pod install` in the Podfile directory. Skip this for Swift Package Manager.
+
+## Responsive annotations (8.7)
+
+Use `new Scandit.BarcodeArResponsiveAnnotation(barcode, annotationsByThreshold)` for multiple ranges. Map barcode-to-view area ratios to annotations. For example, use 0.02 for a distant status icon, 0.1 for an info annotation and 1.0 for close-up detail. The smallest matching upper bound wins (inclusive). A null slot hides the annotation in that range. The legacy close-up/far-away overload accepts only info annotations or empty slots.
+
+Never nest responsive annotations. Handle interaction on the active inner type, using info taps for info annotations and button taps for popovers. Return a popover directly from the provider for backdrop, exclusive visibility and normal tap handling.
+
 ## Intent Routing
 
 Based on the user's request, load the appropriate reference file before responding:

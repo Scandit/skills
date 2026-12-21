@@ -2,7 +2,7 @@
 
 Label Capture (Smart Label Capture) extracts multiple fields from a single label in one scan — e.g. a barcode, an expiry date, and a total price on a grocery label. You declare the structure of the label (which fields, required/optional, barcode symbologies or text regex) and the SDK returns all matched fields per frame.
 
-The .NET binding differs from the native iOS (Swift) SDK in one big way: **there is no fluent `LabelCaptureSettings` builder chain.** You build each field with its own `.Builder()...Build("name")` factory, collect the fields into a list, wrap them in a `LabelDefinition`, and pass the definition(s) to `LabelCaptureSettings.Create(...)`.
+Use `LabelCaptureSettings.Create(...)` for a list. On SDK 8.7+, you can also pass a complete definition to `LabelCaptureSettings.Builder().AddLabel(definition).Build()`. Avoid native `buildFluent` syntax in C#.
 
 Examples below use C# and a `UIViewController`. The same APIs work from any controller — adapt ownership of `DataCaptureContext`, `Camera`, `LabelCapture`, `DataCaptureView`, and the overlay to the project's existing structure.
 
@@ -163,7 +163,7 @@ this.dataCaptureContext =
 
 ## Step 2 — Build the label definition and settings
 
-Build each field with its own `.Builder()...Build("name")` factory, collect them into a `List<LabelFieldDefinition>`, wrap them in a `LabelDefinition`, and create the settings. **This is the part most often gotten wrong** — there is no `LabelCaptureSettings.builder()`/`addLabel()` chain.
+Build each field with its own `.Builder()...Build("name")` factory, collect them into a `List<LabelFieldDefinition>`, wrap them in a `LabelDefinition`, and create the settings. Use `LabelCaptureSettings.Create(...)` for a list. On SDK 8.7+, you can also pass a complete definition to `LabelCaptureSettings.Builder().AddLabel(definition).Build()`. Avoid native `buildFluent` syntax in C#.
 
 ```csharp
 using Scandit.DataCapture.Barcode.Data;
@@ -643,7 +643,7 @@ public class ScanViewController : UIViewController
 ## Key rules
 
 1. **One context per scanning surface** — construct `DataCaptureContext.ForLicenseKey(key)` once and reuse it.
-2. **No settings builder** — build each field with `Type.Builder()...Build("name")`, collect into `List<LabelFieldDefinition>`, `LabelDefinition.Create(name, fields)`, `LabelCaptureSettings.Create(new List<LabelDefinition> { def })`.
+2. Use `LabelCaptureSettings.Create(...)` for a list. On SDK 8.7+, you can also pass a complete definition to `LabelCaptureSettings.Builder().AddLabel(definition).Build()`. Avoid native `buildFluent` syntax in C#.
 3. **`LabelCapture.Create(...)`** — factory; the constructor is private and there is no `forDataCaptureContext`.
 4. **Symbologies are PascalCase** from `Scandit.DataCapture.Barcode.Data`; `SetSymbologies` takes an `IList<Symbology>`.
 5. **Three NuGet packages** — `Core`, `Barcode`, `Label`. No `label-text-models` package, no `*.Maui`.

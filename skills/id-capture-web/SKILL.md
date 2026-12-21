@@ -44,6 +44,12 @@ Your training data may contain outdated or incorrect Scandit ID Capture APIs. Th
 | `SDCIdCapture` / `SDCCapturedId` / any `SDC`-prefixed type                         | `IdCapture` / `CapturedId` (no prefix; import from `@scandit/web-datacapture-id`)          |
 | `Camera.default` / `camera.switch(toDesiredState:)`                                | `Camera.pickBestGuess()` / `await camera.switchToDesiredState(FrameSourceState.On)`        |
 
+## Passport classification and verification (8.7)
+
+Read the MRZ `passportType` result. As documented in the SDK 8.7 ID Capture API reference under **Passport Type**, the SDK applies the first matching issuer rule before the standard code mapping. Avoid duplicating that logic in the app. For example, China uses the document number (E → National, SE/PE → Official), and Swiss PM before the 2036 expiry cutoff is National. For matching issuer and nationality, PR and PT are National and PS is Official unless an earlier issuer rule applies (Myanmar PS or South Korean PS expiring before 2036 is National). Standard PU means EmergencyTravelDocument. For other unresolved codes the SDK uses the ICAO meaning for expiry on or after 1 January 2036 and Unknown for earlier expiry. For National or Unknown, nationality XXA changes the result to Stateless and XXB or XXC to Refugee. The SDK rejects Unknown only if explicitly included in `IdCaptureSettings.rejectPassportTypes`, a set of `PassportType` values. The default empty set rejects no subtypes.
+
+Forged AAMVA verification also checks the digital signature on supported California driver’s licenses and IDs.
+
 ## Intent Routing
 
 Based on the user's request, pick the right path before responding:
@@ -64,6 +70,7 @@ Based on the user's request, pick the right path before responding:
 - **Handle `didFailWithError` for recoverable failures.** On `IdCaptureErrorCode.RecoveredAfterFailure`, inform the user and call `idCapture.reset()` so they start over from the front side.
 - **Use the Localization API for overlay text.** `IdCaptureOverlay.setFrontSideTextHint(...)` and friends are deprecated. Customize hints via `Localization.getInstance().update({ "id.idCaptureOverlay.scanFrontSideHint": "..." })`.
 - **Defer non-ID-Capture questions.** For Barcode Capture, SparkScan, MatrixScan, Label Capture, or product selection, hand off to the `data-capture-sdk` skill — this skill covers ID Capture only.
+- **Content Security Policy.** If the app sends a CSP, do not write one from memory: the sources the SDK needs depend on the SDK version. Fetch [Content Security Policy](https://docs.scandit.com/sdks/web/add-sdk/#content-security-policy) and use the policy there, adding only the app's own sources.
 
 ## Minimal integration shape
 
@@ -163,6 +170,7 @@ Work through these in order — never block the user on MCP:
 | Get Started (Web)      | [Get Started (Web)](https://docs.scandit.com/sdks/web/id-capture/get-started/)            |
 | Advanced configuration | [Advanced (Web)](https://docs.scandit.com/sdks/web/id-capture/advanced/)                  |
 | Migration between major SDK versions | [6 → 7](https://docs.scandit.com/sdks/web/migrate-6-to-7/) · [7 → 8](https://docs.scandit.com/sdks/web/migrate-7-to-8/) |
+| Content Security Policy (CSP) | [Content Security Policy](https://docs.scandit.com/sdks/web/add-sdk/#content-security-policy) |
 | Full API reference     | [ID Capture API (Web)](https://docs.scandit.com/data-capture-sdk/web/id-capture/api.html) |
 | Source of truth        | `@scandit/web-datacapture-id` package                                                     |
 | Samples                | To be found on [github](https://github.com/Scandit/datacapture-web-samples)               |

@@ -1,5 +1,7 @@
 # ID Capture Add-On Capabilities (React Native)
 
+For CocoaPods, check the sources and version recovery steps in [iOS dependencies with CocoaPods](../SKILL.md#ios-dependencies-with-cocoapods) before installing or upgrading.
+
 Sections 1–3 below ship as **separate React Native packages** because they bundle additional native models. The pattern is the same for all three:
 
 1. **Add the package** to `package.json` (this is what unlocks the native models — and on iOS, the corresponding pod).

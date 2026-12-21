@@ -45,6 +45,12 @@ MAUI-specific gotchas worth flagging:
 - **No `BarcodeArFilter` / `SetBarcodeFilter` in the .NET API tree.** The Kotlin/iOS `setBarcodeFilter(...)` method (added in 8.1) is not surfaced on `dotnet.android` / `dotnet.ios` (and therefore not on MAUI either) at present. Do not attempt to use it.
 - **Camera permission:** use `await Permissions.CheckStatusAsync<Permissions.Camera>()` and `await Permissions.RequestAsync<Permissions.Camera>()`. MAUI's permission system takes care of `Permissions.Camera` on both platforms — but on iOS the project still needs the `NSCameraUsageDescription` string set in `Platforms/iOS/Info.plist`. On Android, MAUI adds `android.permission.CAMERA` automatically when `Permissions.Camera` is requested at build time (it can also be added to `Platforms/Android/AndroidManifest.xml` explicitly). **There is no `CameraPermissionActivity` helper to copy in MAUI** — that's a non-MAUI .NET Android pattern.
 
+## Responsive annotations (8.7)
+
+Use `new BarcodeArResponsiveAnnotation(barcode, annotationsByThreshold)` for multiple ranges. Map barcode-to-view area ratios to annotations. For example, use 0.02 for a distant status icon, 0.1 for an info annotation and 1.0 for close-up detail. The smallest matching upper bound wins (inclusive). A null slot hides the annotation in that range. The legacy close-up/far-away overload accepts only info annotations or empty slots.
+
+Never nest responsive annotations. Handle interaction on the active inner type, using info taps for info annotations and button taps for popovers. Return a popover directly from the provider for backdrop, exclusive visibility and normal tap handling. Pass an `IDictionary<float, IBarcodeArAnnotation?>` and inspect `AnnotationsByThreshold`.
+
 ## Intent Routing
 
 Based on the user's request, load the appropriate reference file before responding:

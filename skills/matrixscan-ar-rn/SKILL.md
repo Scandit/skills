@@ -27,6 +27,16 @@ React Native-specific gotchas worth flagging:
 - `BarcodeAr` requires SDK 7.1+. The `new BarcodeAr(settings)` constructor (without a context argument) is available from react-native=7.6. Use `dataCaptureContext.addMode(barcodeAr)` to attach the mode to the context.
 - `BarcodeArCustomHighlight` requires SDK 8.0+. `BarcodeArCustomAnnotation` requires SDK 8.1+. `BarcodeArResponsiveAnnotation` requires SDK 8.2+.
 
+## iOS dependencies with CocoaPods
+
+For a CocoaPods install or upgrade, keep existing sources and add any missing entries at the top of the Podfile before installing pods. The sources are `source 'https://github.com/Scandit/scandit-cocoapods-specs.git'` and `source 'https://cdn.cocoapods.org/'`. If a version is missing, confirm the requested pod version was published. Correct an invalid pin with the user. For a published version, run `pod repo update` and retry `pod install` in the Podfile directory. Source recovery requires no app, permission or other package manager changes. Skip this for Swift Package Manager.
+
+## Responsive annotations (8.7)
+
+Use `new BarcodeArResponsiveAnnotation(barcode, annotationsByThreshold)` for multiple ranges. Map barcode-to-view area ratios to annotations. For example, use 0.02 for a distant status icon, 0.1 for an info annotation and 1.0 for close-up detail. The smallest matching upper bound wins (inclusive). A null slot hides the annotation in that range. The legacy close-up/far-away overload accepts only info annotations or empty slots.
+
+Never nest responsive annotations. Handle interaction on the active inner type, using info taps for info annotations and button taps for popovers. Return a popover directly from the provider for backdrop, exclusive visibility and normal tap handling.
+
 ## Intent Routing
 
 Based on the user's request, load the appropriate reference file before responding:

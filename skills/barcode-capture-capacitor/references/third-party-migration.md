@@ -50,6 +50,11 @@ Follow `references/integration.md`. The shape of the rewrite:
 7. **Preview**: `DataCaptureView.forContext(context)` + `view.connectToElement(element)` on an element with `z-index: -1`, and `view.addOverlay(new BarcodeCaptureOverlay(barcodeCapture))`.
 8. **Start**: `barcodeCapture.isEnabled = true` and `await camera.switchToDesiredState(FrameSourceState.On)`. **Stop** (the `stopScan()` equivalent): `barcodeCapture.isEnabled = false`, remove the listener (or clear the callback a permanent listener calls), `await camera.switchToDesiredState(FrameSourceState.Off)`, `view.detachFromElement()`. A stop can arrive while a start is still awaiting setup: bump a counter in stop, and have start bail out after each `await` when the counter changed, so a closed screen never turns the camera on.
 
+### Strict TypeScript checks
+
+- Store the camera as `Camera | null` until you check the result of `Camera.withSettings(...)`. With dynamic imports, use `type Camera = import('scandit-capacitor-datacapture-core').Camera`. The constructor is private, so `InstanceType<typeof Camera>` fails to compile.
+- Keep the scanner class on the element the app already uses. For `body`, use `document.body.classList` as in the React example below. If you use `querySelector`, check the result for `null` before accessing it during both startup and cleanup.
+
 ### Preview placement: keep the app's HTML on top
 
 ML Kit runs its camera behind a transparent WebView, so the app's close button, progress UI and lists stay visible over the preview. Keep that layout: give the element you connect the view to a **negative z-index**. When the element's `z-index` is below zero the plugin places the native capture view **under** the WebView; with `z-index: 0` or higher the native view covers the app's HTML and the user cannot reach the close button.
@@ -58,7 +63,7 @@ ML Kit runs its camera behind a transparent WebView, so the app's close button, 
 <div id="data-capture-view" style="position: fixed; inset: 0; z-index: -1;"></div>
 ```
 
-- The page's own CSS still paints over the native view. Keep the transparent-background rule the ML Kit screen already used (the `body` class) while scanning, or the preview is hidden behind the page.
+- The page's own CSS still paints over the native view. Keep the transparent-background rule the ML Kit screen already used while scanning, or the preview is hidden behind the page.
 - Call `connectToElement` only after the element exists in the DOM: in `useEffect` (React, keyed on the state that renders the element), `ngAfterViewInit` (Angular), `onMounted` (Vue), after `load` in plain JS.
 - Tear down on unmount (`useEffect` cleanup, `ngOnDestroy`, `onBeforeUnmount`): stop the scan and call `view.detachFromElement()`.
 - No element to connect to (the scanner lives in a service or wrapper whose `start()` takes no element)? Create it there: a `div` with the style above appended to `document.body` before `connectToElement`, removed after `detachFromElement()`. Keep the wrapper's signature.
@@ -131,7 +136,7 @@ The Scandit Capacitor plugins do not run in a browser; on web `initializePlugins
 
 ## Preserve
 
-- The app's close/stop/progress/paste HTML, its transparent-background `body` class and its permission-denied screen.
+- The app's close/stop/progress/paste HTML, its transparent-background class on the original element and its permission-denied screen.
 - Result routing: whatever the `barcodesScanned` handler did with the value (emit, resolve, navigate) happens in `didScan` instead.
 - A stop after the first result when the original stopped after the first result (camera Off, mode disabled, listener removed or its callback cleared, class removed). A scanner that keeps running behind the app drains the battery and keeps the native view up.
 - Public signatures of any scanner wrapper (camera-direction prop, `start`/`stop` functions, callbacks).

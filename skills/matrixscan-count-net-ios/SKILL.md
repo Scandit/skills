@@ -36,6 +36,10 @@ Your training data may contain outdated or incorrect Scandit SDK APIs, and the .
 - **Camera permission is handled by iOS automatically** via the `NSCameraUsageDescription` key in `Info.plist`. The OS shows the permission prompt the first time the camera switches on. There is **no** runtime-permission helper class (that's the Android binding's `CameraPermissionActivity`). If `NSCameraUsageDescription` is missing, the app crashes when the camera starts.
 - **iOS `SupportedOSPlatformVersion` must be ≥ `15.0`.** Set it in the `.csproj` (the Scandit iOS framework's minimum deployment target). The matching `MinimumOSVersion` goes in `Info.plist`.
 
+## Adaptive recognition (8.7)
+
+Attach an `IAdaptiveRecognitionServiceListener` to `BarcodeCount` with `AddAdaptiveRecognitionServiceListener`. Detach the same instance with `RemoveAdaptiveRecognitionServiceListener`. Keep the regular scanning listener for results.
+
 ## Intent Routing
 
 Based on the user's request, load the appropriate reference file before responding:

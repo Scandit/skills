@@ -35,6 +35,18 @@ React Native-specific gotchas worth flagging:
 - `BarcodeCountSession.recognizedBarcodes` (array API) requires react-native=7.0+. The `didScan` callback in `BarcodeCountListener` provides the session.
 - `BarcodeCount.createRecommendedCameraSettings()` requires react-native=7.6+.
 
+## iOS dependencies with CocoaPods
+
+For a CocoaPods install or upgrade, keep existing sources and add any missing entries at the top of the Podfile before installing pods. The sources are `source 'https://github.com/Scandit/scandit-cocoapods-specs.git'` and `source 'https://cdn.cocoapods.org/'`. If a version is missing, confirm the requested pod version was published. Correct an invalid pin with the user. For a published version, run `pod repo update` and retry `pod install` in the Podfile directory. Source recovery requires no app, permission or other package manager changes. Skip this for Swift Package Manager.
+
+## MatrixScan Count updates (8.7)
+
+Attach an `AdaptiveRecognitionServiceListener` to `BarcodeCount` with `addAdaptiveRecognitionServiceListener`. Detach the same instance with `removeAdaptiveRecognitionServiceListener`. Keep the regular scanning listener for results. Await registration and removal.
+
+Use `BarcodeCountStatusItem.create(barcode, status)` for built-in status icons. For a custom `ScanditIcon`, call `BarcodeCountStatusItem.createWithIcon(barcode, icon)` and read `item.icon`. The custom icon replaces the status icon and the status is `BarcodeCountStatus.None`.
+
+On an attached `BarcodeCountAioView`, await `viewRef.current?.reset()` to reset the mode. Calls before attachment are ignored. By default `uiListener.didTapListButton` and `uiListener.didTapSingleScanButton` make their respective buttons visible. Explicit `shouldShowListButton` and `shouldShowSingleScanButton` props override those defaults.
+
 ## Intent Routing
 
 Based on the user's request, load the appropriate reference file before responding:

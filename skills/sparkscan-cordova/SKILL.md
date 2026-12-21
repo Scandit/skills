@@ -20,6 +20,18 @@ Cordova-specific gotchas worth flagging:
 - `document.addEventListener('deviceready', ...)` is the **only** safe gate for Scandit APIs. Do not run any Scandit call at module load time — it will fail because the Cordova bridge is not ready yet.
 - After changing plugin versions, run `cordova prepare` (and reinstall the platform if needed) to propagate the new native artifacts. Skipping this yields a runtime version mismatch.
 
+## iOS dependencies with CocoaPods
+
+From 8.7.0 the Cordova core plugin adds both sources automatically. Run `cordova prepare ios` and verify `platforms/ios/Podfile`.
+
+Before 8.7.0, add missing sources manually at the top of that file, preserving existing sources. After plugin or platform changes, `cordova prepare ios` can regenerate the Podfile. Check it again and reapply any missing entries before running `pod install --repo-update` in `platforms/ios`.
+
+The sources are `source 'https://github.com/Scandit/scandit-cocoapods-specs.git'` and `source 'https://cdn.cocoapods.org/'`. If a version is missing, confirm that the plugin requests a published pod version. Correct an invalid pin with the user before regenerating the Podfile. For a published version, run `pod repo update` and retry `pod install` in the Podfile directory. Skip this for Swift Package Manager.
+
+## View options (8.7)
+
+Read the current `SparkScanScanningMode` with `const mode = await view.getScanningMode()`. Inspect `mode.scanningBehavior` and `mode.previewBehavior`. Use `didChangeScanningMode` for subsequent changes.
+
 ## Intent Routing
 
 Based on the user's request, load the appropriate reference file before responding:

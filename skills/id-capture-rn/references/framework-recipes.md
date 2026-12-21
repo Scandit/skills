@@ -1,5 +1,7 @@
 # React Native Lifecycle & Platform Recipes
 
+For CocoaPods, check the sources and version recovery steps in [iOS dependencies with CocoaPods](../SKILL.md#ios-dependencies-with-cocoapods) before installing or upgrading.
+
 React Native ID Capture apps share one set of Scandit APIs (the settings, listener, scanner, overlay, and `CapturedId` access in `references/integration.md`), but they vary on three orthogonal concerns: **the navigation library** (does the scan screen pause when the user navigates away?), **the dev platform** (bare RN vs Expo), and **where the SDK handles live** (refs vs global state). This file covers each.
 
 ## 1. React Navigation — pause the camera when the screen loses focus

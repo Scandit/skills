@@ -43,6 +43,10 @@ MAUI-specific gotchas worth flagging:
 - View state is exposed via `SparkScanView.ViewStateChanged` (event of `EventHandler<SparkScanViewStateEventArgs>`) — use the events `BarcodeCountButtonTapped`, `BarcodeFindButtonTapped`, `LabelCaptureButtonTapped`, and `ViewStateChanged`.
 - Hardware trigger: `SparkScanViewSettings.HardwareTriggerEnabled` is available cross-platform in MAUI but only has effect on Android. `HardwareTriggerKeyCode` is **Android-only** in the .NET binding — it is wrapped in `#if __ANDROID__` and not visible to cross-platform MAUI code. For cross-platform code, only set `HardwareTriggerEnabled` and rely on the default key code.
 
+## View options (8.7)
+
+Set `SparkScanViewSettings.ScanningBehavior` with a `SparkScanScanningBehavior` and configure `PreviewBehavior` separately. Use the C# settings surface.
+
 ## Intent Routing
 
 Based on the user's request, load the appropriate reference file before responding:
@@ -100,7 +104,7 @@ All classes documented with `:available: dotnet.android` and / or `:available: d
   - `ISparkScanListener` — `OnBarcodeScanned`, `OnSessionUpdated`.
   - `SparkScanLicenseInfo` — `LicensedSymbologies`.
   - Feedback: `SparkScanBarcodeFeedback`, `SparkScanBarcodeSuccessFeedback`, `SparkScanBarcodeErrorFeedback(message, resumeCapturingDelay, …)`, `ISparkScanFeedbackDelegate.GetFeedbackForBarcode(Barcode)`.
-  - `SparkScanViewSettings` — `TriggerButtonCollapseTimeout`, `DefaultScanningMode`, `DefaultTorchState`, `SoundEnabled`, `HapticEnabled`, `HoldToScanEnabled`, `HardwareTriggerEnabled`, `ZoomFactorOut`, `ZoomFactorIn`, `ToastSettings`, `VisualFeedbackEnabled`, `InactiveStateTimeout`, `DefaultCameraPosition`, `DefaultMiniPreviewSize`, `SmartSelectionCandidateBrush`.
+  - `SparkScanViewSettings` — `ScanningBehavior`, `PreviewBehavior`, `TriggerButtonCollapseTimeout`, `DefaultScanningMode`, `DefaultTorchState`, `SoundEnabled`, `HapticEnabled`, `HoldToScanEnabled`, `HardwareTriggerEnabled`, `ZoomFactorOut`, `ZoomFactorIn`, `ToastSettings`, `VisualFeedbackEnabled`, `InactiveStateTimeout`, `DefaultCameraPosition`, `DefaultMiniPreviewSize`, `SmartSelectionCandidateBrush`.
   - `SparkScanToastSettings` — `ToastEnabled`, `ToastBackgroundColor`, `ToastTextColor`, plus message strings.
   - `SparkScanViewState` enum, `SparkScanViewEventArgs`, `SparkScanViewStateEventArgs`.
   - `SparkScanMiniPreviewSize`, `SparkScanPreviewBehavior`, `SparkScanScanningBehavior` enums.

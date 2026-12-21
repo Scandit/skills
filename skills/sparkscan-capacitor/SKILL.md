@@ -20,6 +20,14 @@ Capacitor-specific gotchas worth flagging:
 - `npx cap sync` must be run after every plugin version change to propagate native artifacts into iOS/Android. Skipping it yields a web/native version mismatch at runtime.
 - SparkScan renders as a native overlay above the webview — there is no DOM mount point for the scanner. Do not instruct users to add a `<div id="scanner">` container.
 
+## iOS dependencies with CocoaPods
+
+For a CocoaPods install or upgrade, keep existing sources and add any missing entries at the top of the Podfile before installing pods. The sources are `source 'https://github.com/Scandit/scandit-cocoapods-specs.git'` and `source 'https://cdn.cocoapods.org/'`. If a version is missing, confirm the requested pod version was published. Correct an invalid pin with the user. For a published version, run `pod repo update` and retry `pod install` in the Podfile directory. Source recovery requires no app, permission or other package manager changes. Skip this for Swift Package Manager.
+
+## View options (8.7)
+
+Read the current `SparkScanScanningMode` with `const mode = await view.getScanningMode()`. Inspect `mode.scanningBehavior` and `mode.previewBehavior`. Use `didChangeScanningMode` for subsequent changes.
+
 ## Intent Routing
 
 Based on the user's request, load the appropriate reference file before responding:

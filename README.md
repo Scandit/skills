@@ -2,7 +2,7 @@
 
 AI agent skills for integrating the [Scandit Data Capture SDK](https://docs.scandit.com).
 
-Each skill is specific to a product and a framework (e.g. SparkScan iOS), and bundles the recommended integration code, up-to-date setup, permissions and license-key wiring, common customization recipes (modes, callbacks, UI tweaks), and migration guidance, SDK version upgrades and, for some products, replacing a third-party scanner, all grounded in Scandit's own documentation. Install once, then just ask your agent for the feature instead of pasting docs snippets into your AI editor.
+The product advisor helps you choose a Scandit product. Integration skills cover specific products and frameworks, such as SparkScan for iOS. They include setup, permissions, license keys, customization and migration guides based on Scandit's documentation.
 
 ## Installation
 
@@ -18,12 +18,11 @@ Or install from your agent's own marketplace:
 
 | Agent | Install | Updates |
 | --- | --- | --- |
-| Codex / ChatGPT App | [One click install](https://chatgpt.com/plugins/plugins_6a6c6b6440a08191987ecc241e8660f7), or search **Scandit SDK** in the [plugin directory](https://learn.chatgpt.com/docs/plugins?surface=app#plugin-directory-in-the-codex-app) | When Scandit publishes a new directory version |
-| Claude Code | `/plugin install scandit-sdk@claude-plugins-official`, or search **Scandit SDK** in `/plugin` → **Discover** | Automatic, on each Scandit release |
+| Claude Code | `/plugin install scandit-sdk@claude-plugins-official`, or search **Scandit SDK** in `/plugin` → **Discover** ([listing](https://claude.com/marketplace/plugins/scandit-sdk)) | Automatic, on each Scandit release |
 | Cursor | [One click install](https://cursor.com/marketplace/scandit), or `/add-plugin scandit-sdk` in the editor | Automatic, on each Scandit release |
 | Codex CLI | `codex plugin marketplace add scandit/skills`<br>`codex plugin add scandit-sdk@scandit-plugins` | `codex plugin marketplace upgrade scandit-plugins` |
 | Copilot CLI | `copilot plugin marketplace add scandit/skills`<br>`copilot plugin install scandit-sdk@scandit-plugins` | `copilot plugin update scandit-sdk` |
-| Antigravity | `agy plugin install https://github.com/scandit/skills` | Re-run the install command |
+| Antigravity | Search **Scandit** in the Antigravity Plugin Marketplace, or `agy plugin install https://github.com/scandit/skills` | Re-run the install command |
 | Everyone else | `npx plugins@1.3.4 add scandit/skills` | Re-run `npx plugins@1.3.4 add scandit/skills` |
 
 **Just one skill?** A project that only uses React Native Barcode Capture can install that skill on its own. Run the command for your agent from the project root.
@@ -36,13 +35,15 @@ npx --yes skills@1.7.0 add scandit/skills --skill barcode-capture-rn --agent cod
 npx --yes skills@1.7.0 add scandit/skills --skill barcode-capture-rn --agent claude-code --copy -y
 ```
 
-These commands copy the skill into `.agents/skills/` for Codex or `.claude/skills/` for Claude Code. In a fresh project with no other Scandit installation, only the selected Scandit skill is available for discovery. The full bundle exposes descriptions for all its skills up front. The agent can open individual guides as it works.
+These commands copy only `barcode-capture-rn` into `.agents/skills/` for Codex or `.claude/skills/` for Claude Code. To include the advisor, run the command again with `--skill data-capture-sdk` in place of `--skill barcode-capture-rn`. Installing individual skills leaves any existing plugin installation in place.
+
+The full plugin makes all its skills available for discovery. Codex CLI lists their names and paths and can open individual guides as needed.
 
 ## How to use it
 
 Describe what you want in plain language. Your agent loads the right skill on its own, or you can call one explicitly with `/skill-name` followed by your task.
 
-**Not sure which Scandit product you need?** Start with `data-capture-sdk`. It is an advisor, not an integration skill: it asks a few questions about your workflow, recommends the right product, then hands off to the matching implementation skill for your platform. Describe your app, paste a screenshot of the screen you want to add scanning to, or drop in a photo of the label, package or ID you need to capture.
+**Not sure which Scandit product you need?** Start with `data-capture-sdk`, the onboarding skill for the OpenAI plugin. Describe your app or share a screenshot or a photo of what you want to capture. The advisor asks about your workflow, recommends a product and confirms your platform before offering an integration skill. For example, SparkScan on Flutter leads to `sparkscan-flutter`. If there is no matching skill, the advisor links to documentation and a sample app.
 
 ```
 /data-capture-sdk I need to scan barcodes in a warehouse picking app - which Scandit product should I use?
@@ -66,7 +67,7 @@ Describe what you want in plain language. Your agent loads the right skill on it
 
 ## Licence keys
 
-These skills write the integration; they don't provision the licence key by themselves. The [Scandit MCP server](https://ssl.scandit.com/mcp) does that part — connect it (`claude mcp add --transport http scandit https://ssl.scandit.com/mcp`) alongside the skills (`npx plugins@1.3.4 add scandit/skills`) and each implementation skill's `## Licence key` section will use it to fetch a trial key and write it into your app's licence-key call, showing only a masked preview in chat. The skills never look for a key on your machine: it comes from the MCP server or from you. The key ends up as a literal in your source code, so keep any non-trial key out of version control.
+These skills write the integration; they don't provision the licence key by themselves. The [Scandit MCP server](https://ssl.scandit.com/mcp) (also in the [GitHub MCP registry](https://github.com/mcp/com.scandit/mcp)) does that part — connect it (`claude mcp add --transport http scandit https://ssl.scandit.com/mcp`) alongside the skills (`npx plugins@1.3.4 add scandit/skills`) and each implementation skill's `## Licence key` section will use it to fetch a trial key and write it into your app's licence-key call, showing only a masked preview in chat. The skills never look for a key on your machine: it comes from the MCP server or from you. The key ends up as a literal in your source code, so keep any non-trial key out of version control.
 
 Keys provisioned this way are **trials only**, and the MCP server's auth is browser-based, so it does not work headless or in CI. Without it, the dashboard flow at <https://ssl.scandit.com> still works — every skill falls back to that. The Linux skill (`scandit-linux-sdk`) uses only that flow: the MCP server provisions no Linux keys.
 
@@ -101,10 +102,6 @@ We welcome feedback that improves the quality of these skills:
 
 - **Report issues.** File bugs, outdated SDK patterns, or incorrect guidance in the [issue tracker](https://github.com/scandit/skills/issues).
 - **Request new skills.** If a Scandit product, framework, or workflow you need isn't covered, open a feature request.
-
-**Branches:** development happens on [`main`](https://github.com/scandit/skills/tree/main), so target it with pull requests. The default `dist` branch is an install-only copy (no evals or internal tooling) that CI regenerates on every push to `main`; changes pushed to it are overwritten. Because `main` is not the default branch, `Fixes #N` in a PR does not close the issue on merge: close it by hand.
-
-**Pre-push check:** in a `main` clone, run `git config core.hooksPath internal/githooks` once. Every push then runs the skill-auditor structure lint and its tests, and is refused while either reports a finding.
 
 ## License
 

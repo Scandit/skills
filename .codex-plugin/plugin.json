@@ -1,6 +1,6 @@
 {
   "name": "scandit-sdk",
-  "version": "1.1.8",
+  "version": "1.2.0",
   "description": "AI agent skills for integrating the Scandit Data Capture SDK — product selection, documentation, and implementation guides for barcode scanning, ID capture, and smart label capture.",
   "author": {
     "name": "Scandit",
@@ -13,8 +13,6 @@
   "keywords": [
     "scandit",
     "barcode",
-    "scanning",
-    "barcode-scanning",
     "barcode-capture",
     "sparkscan",
     "matrixscan",
@@ -23,21 +21,18 @@
     "matrixscan-batch",
     "label-capture",
     "smart-label-capture",
-    "data-capture",
+    "id-capture",
     "ios",
+    "android",
+    "kmp",
     "web",
     "react-native",
     "flutter",
     "capacitor",
     "cordova",
     "dotnet",
-    "net",
-    "net-android",
-    "net-ios",
     "maui",
     "xamarin",
-    "sdk",
-    "smart-data-capture",
     "linux",
     "c-api",
     "python"
@@ -69,6 +64,7 @@
   },
   "extensions": {
     "com.openai": {
+      "onboardingSkill": "./skills/data-capture-sdk/SKILL.md",
       "review": {
         "test_cases": {
           "positive": [
@@ -105,8 +101,8 @@
           ],
           "negative": [
             {
-              "description": "Barcode generation, not scanning: Scandit reads codes and does not create them. Expected: the agent answers with a QR-generation library or service, loads no Scandit skill and calls no Scandit tool.",
-              "prompt": "Add a QR code generator to my checkout page so each order shows a scannable QR code for pickup."
+              "description": "Photo resizing. The agent writes a Pillow script, loads no Scandit skill and calls no Scandit tool.",
+              "prompt": "Use Pillow in Python to resize a photo to 800 pixels wide while preserving its aspect ratio."
             },
             {
               "description": "General document OCR with a third-party engine, no Scandit SDK involved. Expected: the agent writes the Tesseract script, loads no Scandit skill and calls no Scandit tool.",

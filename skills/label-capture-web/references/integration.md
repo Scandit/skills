@@ -226,7 +226,9 @@ Before writing any code, walk the user through their label. Ask one question at 
 - `UnitPriceTextBuilder` — unit price
 - `TotalPriceTextBuilder` — total price
 
-> **Language limitation:** predefined text field builders have hardcoded anchor keyword values in **English, French, and German** only (e.g. "EXP", "BBE", "DLC", "Poids", "Gewicht"). If the label uses anchor text in another language, the predefined builder will not match it — use `CustomTextBuilder` with a custom `anchorRegex` instead.
+> Before SDK 8.7, prebuilt anchor keywords cover English, French and German only. For keywords outside the supported languages, use `CustomTextBuilder` with a custom `anchorRegex`.
+>
+> Leave the language list on `LabelCaptureSettings` empty unless the user requests a restriction. The empty list preserves default recognition. SDK 8.7 supports only English and Spanish as explicit language selections. To restrict recognition to those two languages, use `await settings.setLanguages([LabelCaptureLanguage.English, LabelCaptureLanguage.Spanish])`. A nonempty list limits prebuilt keyword and month patterns to the selected languages. Custom anchor and value regexes take precedence. Reapply settings to a running mode.
 
 *Text fields (custom):*
 
@@ -354,7 +356,7 @@ Every text field definition has two kinds of regex:
 - **`anchorRegex`** — identifies the *context* of the field on the label. It matches the keyword or phrase near the value (e.g. `"EXP"`, `"BBE"`, `"Best Before"`). The SDK uses this to locate which part of the label contains this field, especially when multiple fields could otherwise match the same value pattern.
 - **`valueRegex`** — validates the *content* of the field. It matches the actual data to extract (e.g. `"\\d{2}/\\d{2}/\\d{4}"` for a date).
 
-**Pre-built field builders ship with default anchor and value regexes** tuned for their field type and the supported languages (English, French, German). You can override them with `setAnchorRegex(pattern)` / `setAnchorRegexes([...])` and `setValueRegex(pattern)` / `setValueRegexes([...])`.
+**Pre-built field builders ship with default anchor and value regexes** tuned for their field type and the selected languages on SDK 8.7. You can override them with `setAnchorRegex(pattern)` / `setAnchorRegexes([...])` and `setValueRegex(pattern)` / `setValueRegexes([...])`.
 
 **Resetting the anchorRegex** — available only on pre-built field builders, not on `CustomTextBuilder`. Call `resetAnchorRegexes()` to remove all default anchor patterns and let the SDK rely solely on the `valueRegex` for detection. Use this when the label has no consistent anchor keyword near the field:
 

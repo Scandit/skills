@@ -10,7 +10,7 @@ This file covers AR features beyond a basic rectangle highlight + info annotatio
 2. [Tap routing on `BarcodeArInfoAnnotation`](#2-tap-routing-on-barcodearinfoannotation)
 3. [Custom `BarcodeArFeedback` compositions](#3-custom-barcodearfeedback-compositions)
 4. [Putting it together — a richer `AnnotationProvider`](#4-putting-it-together--a-richer-annotationprovider)
-5. [Responsive annotations (close-up vs far-away)](#5-responsive-annotations-close-up-vs-far-away)
+5. [Responsive annotations](#5-responsive-annotations)
 
 ---
 
@@ -438,13 +438,15 @@ this.BarcodeArView.AnnotationProvider = new StockAnnotationProvider();
 
 > The provider is invoked on a background recognition thread (via `AnnotationForBarcodeAsync`), but the tap callbacks (`OnInfoAnnotation*Tapped`, `OnPopover*Tapped`) fire on the main thread. There is no need for `MainThread.BeginInvokeOnMainThread` inside the tap handlers, but there **is** a need to keep the `AnnotationForBarcodeAsync` body cheap — it runs on every newly-tracked barcode, and blocking it stalls the recognition pipeline.
 
-## 5. Responsive annotations (close-up vs far-away)
+## 5. Responsive annotations
 
-`BarcodeArResponsiveAnnotation` wraps **two** `BarcodeArInfoAnnotation` variations and switches between them automatically based on how large the barcode appears on screen. When the barcode area (as a percentage of the screen area) exceeds the threshold, the **close-up** annotation is shown; otherwise the **far-away** annotation is shown. Either variation may be `null` to show nothing for that case.
+Since 8.7, `new BarcodeArResponsiveAnnotation(barcode, annotationsByThreshold)` accepts an `IDictionary<float, IBarcodeArAnnotation?>` of area-ratio upper bounds. Use info, status icon or popover variations, or `null` to hide a range. See the responsive annotation guidance in `SKILL.md` for interaction limits.
+
+The legacy overload wraps **two** `BarcodeArInfoAnnotation` variations and switches between them automatically based on how large the barcode appears on screen. When the barcode area (as a percentage of the screen area) exceeds the threshold, the **close-up** annotation is shown; otherwise the **far-away** annotation is shown. Either variation may be `null` to show nothing for that case.
 
 Available on MAUI since `dotnet.android=8.0` / `dotnet.ios=8.0`. It lives in the `Scandit.DataCapture.Barcode.Ar.UI.Annotations` namespace, like the other annotation types.
 
-**Constructor:** `new BarcodeArResponsiveAnnotation(Barcode barcode, BarcodeArInfoAnnotation? closeUpAnnotation, BarcodeArInfoAnnotation? farAwayAnnotation)`.
+**Legacy constructor:** `new BarcodeArResponsiveAnnotation(Barcode barcode, BarcodeArInfoAnnotation? closeUpAnnotation, BarcodeArInfoAnnotation? farAwayAnnotation)`.
 
 ```csharp
 using Scandit.DataCapture.Barcode.Ar.UI.Annotations;
@@ -488,7 +490,8 @@ BarcodeArResponsiveAnnotation.Threshold = 0.1f;
 
 | Member | Type | Description |
 |--------|------|-------------|
-| `BarcodeArResponsiveAnnotation(Barcode, BarcodeArInfoAnnotation?, BarcodeArInfoAnnotation?)` | constructor | `closeUpAnnotation` then `farAwayAnnotation`. Either may be `null`. |
+| `BarcodeArResponsiveAnnotation(Barcode, IDictionary<float, IBarcodeArAnnotation?>)` | constructor (8.7+) | Map area-ratio upper bounds to variations. |
+| `BarcodeArResponsiveAnnotation(Barcode, BarcodeArInfoAnnotation?, BarcodeArInfoAnnotation?)` | legacy constructor | `closeUpAnnotation` then `farAwayAnnotation`. Either may be `null`. |
 | `Threshold` | `static float` (get/set) | **Static** — applies to all instances. Barcode-area / screen-area ratio (0.0–1.0). Default `0.05`. |
 | `CloseUpAnnotation` | `BarcodeArInfoAnnotation?` (get) | Shown when the barcode area exceeds `Threshold`. |
 | `FarAwayAnnotation` | `BarcodeArInfoAnnotation?` (get) | Shown when the barcode area is below or equal to `Threshold`. |

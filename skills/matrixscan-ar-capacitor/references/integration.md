@@ -342,7 +342,7 @@ window.barcodeArView.uiListener = {
 
 Annotations display additional information near a tracked barcode. Assign an `annotationProvider` object to `barcodeArView.annotationProvider`. Return `null` from `annotationForBarcode` to show no annotation for a given barcode.
 
-Three built-in annotation types are available: `BarcodeArInfoAnnotation`, `BarcodeArPopoverAnnotation`, and `BarcodeArStatusIconAnnotation`. A fourth type, `BarcodeArResponsiveAnnotation`, wraps two `BarcodeArInfoAnnotation` instances and switches between them based on barcode distance.
+Three built-in annotation types are available: `BarcodeArInfoAnnotation`, `BarcodeArPopoverAnnotation`, and `BarcodeArStatusIconAnnotation`. A fourth type, `BarcodeArResponsiveAnnotation`, switches variations based on the barcode’s size in the view.
 
 ### Info Annotations
 
@@ -548,7 +548,9 @@ window.barcodeArView.annotationProvider = {
 
 ### Responsive Annotations
 
-`BarcodeArResponsiveAnnotation` wraps two `BarcodeArInfoAnnotation` instances and automatically switches between them based on the barcode's size on screen. Use it when you want richer content when the user is close-up, and a simpler view when the barcode is small.
+Since 8.7, use `new BarcodeArResponsiveAnnotation(barcode, annotationsByThreshold)` with a record mapping area-ratio upper bounds to annotations. Use `null` to hide a range. See `SKILL.md` for interaction limits.
+
+The legacy example below switches between two `BarcodeArInfoAnnotation` instances.
 
 ```javascript
 import {

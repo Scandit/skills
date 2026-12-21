@@ -52,6 +52,22 @@ These either don't exist or were removed. Use the right-hand form:
 | `Camera.default` (RN / Flutter idiom) | `Scandit.Camera.withSettings(Scandit.IdCapture.createRecommendedCameraSettings())` — and guard the `Camera \| null` return |
 | Touching `Scandit.*` before `deviceready` fires | wrap your bootstrap in `document.addEventListener('deviceready', () => { … }, false);` |
 
+## iOS dependencies with CocoaPods
+
+From 8.7.0 the Cordova core plugin adds both sources automatically. Run `cordova prepare ios` and verify `platforms/ios/Podfile`.
+
+Before 8.7.0, add missing sources manually at the top of that file, preserving existing sources. After plugin or platform changes, `cordova prepare ios` can regenerate the Podfile. Check it again and reapply any missing entries before running `pod install --repo-update` in `platforms/ios`.
+
+The sources are `source 'https://github.com/Scandit/scandit-cocoapods-specs.git'` and `source 'https://cdn.cocoapods.org/'`. If a version is missing, confirm that the plugin requests a published pod version. Correct an invalid pin with the user before regenerating the Podfile. For a published version, run `pod repo update` and retry `pod install` in the Podfile directory. Skip this for Swift Package Manager.
+
+## Passport classification and verification (8.7)
+
+Read the MRZ `passportType` result. As documented in the SDK 8.7 ID Capture API reference under **Passport Type**, the SDK applies the first matching issuer rule before the standard code mapping. Avoid duplicating that logic in the app. For example, China uses the document number (E → National, SE/PE → Official), and Swiss PM before the 2036 expiry cutoff is National. For matching issuer and nationality, PR and PT are National and PS is Official unless an earlier issuer rule applies (Myanmar PS or South Korean PS expiring before 2036 is National). Standard PU means EmergencyTravelDocument. For other unresolved codes the SDK uses the ICAO meaning for expiry on or after 1 January 2036 and Unknown for earlier expiry. For National or Unknown, nationality XXA changes the result to Stateless and XXB or XXC to Refugee. The SDK rejects Unknown only if explicitly included in `settings.rejectPassportTypes`, a set of `Scandit.PassportType` values. The default empty set rejects no subtypes.
+
+Forged AAMVA verification also checks the digital signature on supported California driver’s licenses and IDs.
+
+Read `visaNumber` and `passportNumber` from the MRZ or the resolved values on `CapturedId`. Configure `rejectionTimeoutSeconds` and `notifyOnSideCapture` on settings. Use `removeAnonymizedField` or `clearAnonymizedFields` to reverse anonymization settings. Check the base64 string in `MobileDocumentResult.signature` for emptiness (`Scandit.MobileDocumentDataElement.SignatureUsualMark`). The MRZ may also contain `visaNumberOfEntries`, `visaMultipleEntries` and `visaDurationInDays`.
+
 ## Product Guidance
 
 Apply these rules whenever the user is making a design decision, not just an API question.

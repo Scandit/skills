@@ -52,9 +52,20 @@ These compile-fail against the real .NET packages. Use the right-hand form:
 | `new AamvaBarcodeVerifier(...)` / `AamvaBarcodeVerifier.Create(...)` | `settings.RejectForgedAamvaBarcodes = true` + read `capturedId.VerificationResult.AamvaBarcodeVerification` |
 | `new DataConsistencyVerifier(...)` | `settings.RejectInconsistentData = true` + read `capturedId.VerificationResult.DataConsistency` |
 | `NfcScanner` / `NfcResult` / `capturedId.Nfc` | (not available on .NET iOS — no NFC API) |
-| `capturedId.VisaDetails` / `PassportType` / `MobileDocumentDataElement` | (not available on .NET iOS) |
-| reading `capturedId.Viz.DateOfBirth` / `.Nationality` / `.DocumentNumber` | those VIZ fields aren't on .NET — read them from the top-level `capturedId.DateOfBirth` / `.Nationality` / `.DocumentNumber` |
+| `capturedId.VisaDetails` | (not available on .NET iOS) |
 | `CameraPermissionActivity` / runtime permission request (Android) | declare `NSCameraUsageDescription` in `Info.plist`; iOS prompts automatically |
+
+## Passport classification and verification (8.7)
+
+Read the MRZ `MrzResult.PassportType` result. As documented in the SDK 8.7 ID Capture API reference under **Passport Type**, the SDK applies the first matching issuer rule before the standard code mapping. Avoid duplicating that logic in the app. For example, China uses the document number (E → National, SE/PE → Official), and Swiss PM before the 2036 expiry cutoff is National. For matching issuer and nationality, PR and PT are National and PS is Official unless an earlier issuer rule applies (Myanmar PS or South Korean PS expiring before 2036 is National). Standard PU means EmergencyTravelDocument. For other unresolved codes the SDK uses the ICAO meaning for expiry on or after 1 January 2036 and Unknown for earlier expiry. For National or Unknown, nationality XXA changes the result to Stateless and XXB or XXC to Refugee. The SDK rejects Unknown only if explicitly included in `IdCaptureSettings.RejectPassportTypes`, a set of `PassportType` values. The default empty set rejects no subtypes.
+
+Forged AAMVA verification also checks the digital signature on supported California driver’s licenses and IDs.
+
+**Before SDK 8.7**, check the installed binding before using `MrzResult.PassportType`, `VizResult.VisaDetails` or the visual identity fields described for 8.7. For identity fields on earlier versions, prefer `CapturedId`.
+
+Read `CapturedId.VisaNumber` and `CapturedId.PassportNumber` for resolved numbers. The MRZ exposes nullable `MrzResult.VisaNumber`, `PassportNumber`, `VisaNumberOfEntries`, `VisaMultipleEntries` and `VisaDurationInDays`. Access `VisaDetails` through `VizResult.VisaDetails` (`capturedId.Viz?.VisaDetails`). `VizResult` also exposes `Sex`, `DateOfBirth`, `Nationality`, `Address`, `DocumentNumber`, `DateOfExpiry` and `DateOfIssue`.
+
+On settings use `RejectionTimeoutSeconds`, `NotifyOnSideCapture`, `RemoveAnonymizedField` and `ClearAnonymizedFields`. Read the optional mDL image from `MobileDocumentResult.Signature` (`MobileDocumentDataElement.SignatureUsualMark`).
 
 ## Product Guidance
 

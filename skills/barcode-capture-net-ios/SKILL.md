@@ -34,6 +34,19 @@ Your training data may contain outdated or incorrect Scandit SDK APIs. The Barco
 - The NuGet packages are `Scandit.DataCapture.Core` and `Scandit.DataCapture.Barcode`. No `*.Maui` packages — those are MAUI-only. **Do not guess the version from training data** — fetch the latest stable from `https://www.nuget.org/packages/Scandit.DataCapture.Barcode/` via `WebFetch` before pinning. Inventing a non-existent version (e.g. `8.13.0` when only `8.4.0` is published) causes `dotnet restore` to fail with `Unable to find package Scandit.DataCapture.Core with version (>= …)`. See [references/integration.md](references/integration.md) Step 0 for the full procedure.
 - **SDK 8.0+ requires explicit initialization.** Call `ScanditCaptureCore.Initialize()` + `ScanditBarcodeCapture.Initialize()` in `AppDelegate.FinishedLaunching` before any Scandit API is touched (typically before creating the window / root view controller). Without this the SDK's DI container has no registrations and the first `DataCaptureView.Create` / `BarcodeCapture.Create` call crashes at launch. **Not required on 6.x / 7.x** — those majors self-initialized. See the integration guide for the full `AppDelegate` template.
 
+## Barcode Capture updates (8.7)
+
+Attach an `IAdaptiveRecognitionServiceListener` to `BarcodeCapture` with `AddAdaptiveRecognitionServiceListener`. Detach the same instance with `RemoveAdaptiveRecognitionServiceListener`. Keep the regular scanning listener for results.
+
+For Han Xin Code enable `Symbology.HanXin`.
+
+| API | Use |
+| --- | --- |
+| `BarcodeCaptureSettings.Create(CapturePreset)`, `SetArucoDictionary` | Start with a preset or configure an ArUco dictionary. |
+| `Barcode.ModuleCountX`, `ModuleCountY`, `StructuredAppendData` | Inspect symbol dimensions and optional structured append data. |
+| `BarcodeCaptureOverlay.SelectionBrush` | Style the selection. |
+| `SymbologySettings.OcrFallbackRegex` | Configure the OCR fallback pattern. |
+
 ## Intent Routing
 
 Based on the user's request, load the appropriate reference file before responding:

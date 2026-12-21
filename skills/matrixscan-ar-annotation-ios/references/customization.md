@@ -42,13 +42,13 @@ All concrete annotation types expose an `anchor` property with a per-type enum (
 ### Composition (`BarcodeArInfoAnnotation` + `BarcodeArResponsiveAnnotation`)
 
 - `BarcodeArInfoAnnotation` content is built from optional `header` / `footer` and an array of `body` components. Each sub-component has its own API page and its own set of properties (text, icon, colors, tappability). Fetch the sub-component page — don't guess field names.
-- `BarcodeArResponsiveAnnotation` wraps a close-up and a far-away `BarcodeArInfoAnnotation`. Either may be `nil` — pass only one side to show an annotation at that range and nothing at the other. If the user wants "different detail at different distances," supply both; if they want "only show a detailed annotation when the user is close," supply close-up only (far-away `nil`). The distance switch is a threshold (class-level, percentage of screen area).
+- The legacy `BarcodeArResponsiveAnnotation` initializer wraps a close-up and a far-away `BarcodeArInfoAnnotation`. Either may be `nil` — pass only one side to show an annotation at that range and nothing at the other. If the user wants "different detail at different distances," supply both; if they want "only show a detailed annotation when the user is close," supply close-up only (far-away `nil`). The distance switch is a threshold (class-level, percentage of screen area).
 
 ## Applying a customization
 
 1. Configure the annotation *inside* the provider's `annotation(for:…)` method, before returning / calling the completion handler — same pattern as highlights.
 2. When the customization involves a sub-component (e.g. setting the info annotation's header), construct the sub-component first, set its properties, then assign it to the parent annotation's property.
-3. For `BarcodeArResponsiveAnnotation`, build both the close-up and far-away `BarcodeArInfoAnnotation` instances fully *before* wrapping, not after — the wrapper takes them in its initializer.
+3. For the legacy `BarcodeArResponsiveAnnotation` initializer, build both the close-up and far-away `BarcodeArInfoAnnotation` instances fully *before* wrapping, not after — the wrapper takes them in its initializer.
 
 ## What does NOT belong here
 

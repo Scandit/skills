@@ -29,6 +29,14 @@ Flutter-specific gotchas worth flagging:
 - Min SDK callouts: BarcodeCount Flutter 6.17; context-free constructor 7.6; Status mode 7.0 (earliest on Flutter); Mapping flow 8.3; Not-in-list action settings 8.3; `TextForBarcodesNotInListDetectedHint` 8.3; `TextForClusteringGestureHint` 8.3; `shouldDisableModeOnExitButtonTapped` 8.3.
 - License placeholder must be exactly: `'-- ENTER YOUR SCANDIT LICENSE KEY HERE --'`
 
+## iOS dependencies with CocoaPods
+
+For a CocoaPods install or upgrade, keep existing sources and add any missing entries at the top of the Podfile before installing pods. The sources are `source 'https://github.com/Scandit/scandit-cocoapods-specs.git'` and `source 'https://cdn.cocoapods.org/'`. If a version is missing, confirm the requested pod version was published. Correct an invalid pin with the user. For a published version, run `pod repo update` and retry `pod install` in the Podfile directory. Source recovery requires no app, permission or other package manager changes. Skip this for Swift Package Manager.
+
+## Adaptive recognition (8.7)
+
+Attach an `AdaptiveRecognitionServiceListener` to `BarcodeCount` with `addAdaptiveRecognitionServiceListener`. Detach the same instance with `removeAdaptiveRecognitionServiceListener`. Keep the regular scanning listener for results.
+
 ## Intent Routing
 
 Based on the user's request, load the reference file before responding:

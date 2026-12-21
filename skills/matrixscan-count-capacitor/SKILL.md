@@ -33,6 +33,16 @@ Capacitor-specific gotchas worth flagging:
 - `BarcodeCount.recommendedCameraSettings` (static getter) returns recommended camera settings. On Capacitor 7.6+, `BarcodeCount.createRecommendedCameraSettings()` (static method) is also available — the sample uses the getter form.
 - `barcodeCount.isEnabled = true` must be set to start scanning after creating `BarcodeCountView`.
 
+## iOS dependencies with CocoaPods
+
+For a CocoaPods install or upgrade, keep existing sources and add any missing entries at the top of the Podfile before installing pods. The sources are `source 'https://github.com/Scandit/scandit-cocoapods-specs.git'` and `source 'https://cdn.cocoapods.org/'`. If a version is missing, confirm the requested pod version was published. Correct an invalid pin with the user. For a published version, run `pod repo update` and retry `pod install` in the Podfile directory. Source recovery requires no app, permission or other package manager changes. Skip this for Swift Package Manager.
+
+## MatrixScan Count updates (8.7)
+
+Attach an `AdaptiveRecognitionServiceListener` to `BarcodeCount` with `addAdaptiveRecognitionServiceListener`. Detach the same instance with `removeAdaptiveRecognitionServiceListener`. Keep the regular scanning listener for results. Await registration and removal.
+
+Use `BarcodeCountStatusItem.create(barcode, status)` for built-in status icons. For a custom `ScanditIcon`, call `BarcodeCountStatusItem.createWithIcon(barcode, icon)` and read `item.icon`. The custom icon replaces the status icon and the status is `BarcodeCountStatus.None`.
+
 ## Intent Routing
 
 Based on the user's request, load the appropriate reference file before responding:

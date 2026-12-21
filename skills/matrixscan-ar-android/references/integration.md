@@ -649,7 +649,9 @@ val annotation = BarcodeArPopoverAnnotation(context, barcode, listOf(pickButton)
 
 ### BarcodeArResponsiveAnnotation
 
-Switches between two `BarcodeArInfoAnnotation` variations based on how large the barcode appears. The constructor takes a close-up annotation and a far-away annotation (either may be `null`). The switch point is the class-level `BarcodeArResponsiveAnnotation.threshold` (barcode-area / screen-area ratio, default `0.05`):
+On SDK 8.7+, use `BarcodeArResponsiveAnnotation(context, barcode, annotationsByThreshold)` for multiple ranges. Each upper bound can select a different annotation type or `null`. See [the Android skill](../SKILL.md) for threshold selection and tap handling.
+
+The legacy constructor below accepts only `BarcodeArInfoAnnotation` or `null` for each of its close-up and far-away slots. It switches at the class-level `BarcodeArResponsiveAnnotation.threshold` (barcode-area / screen-area ratio, default `0.05`).
 
 ```kotlin
 import com.scandit.datacapture.barcode.ar.ui.annotations.BarcodeArResponsiveAnnotation

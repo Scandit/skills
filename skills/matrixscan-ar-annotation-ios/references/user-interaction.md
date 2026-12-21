@@ -11,7 +11,7 @@ This file covers handling user interaction with MatrixScan AR annotations on iOS
 | `BarcodeArStatusIconAnnotation` | Self-handled: taps toggle between collapsed (icon only) and expanded (icon + text) states. No delegate. |
 | `BarcodeArInfoAnnotation` | `BarcodeArInfoAnnotationDelegate` assigned to the annotation's `delegate` property. Callbacks for tapping header, footer, body component icons, and the whole annotation. |
 | `BarcodeArPopoverAnnotation` | `BarcodeArPopoverAnnotationDelegate` assigned to the annotation's `delegate` property. Callbacks for individual-button taps and for whole-popover taps. |
-| `BarcodeArResponsiveAnnotation` | Interaction goes through the underlying `BarcodeArInfoAnnotation` (close-up or far-away) — assign the `delegate` on the inner info annotation(s), not on the wrapper. |
+| `BarcodeArResponsiveAnnotation` | Assign the delegate on the inner annotation according to its type. The legacy initializer uses info annotations. The 8.7 map also allows popovers, status icons and custom annotations. |
 
 If the user says "handle a tap on an annotation" without specifying the type, ask which annotation type they are using — the answer differs.
 

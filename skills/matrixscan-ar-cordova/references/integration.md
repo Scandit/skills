@@ -606,7 +606,9 @@ barcodeArView.annotationProvider = {
 
 ### BarcodeArResponsiveAnnotation
 
-Switches between two `BarcodeArInfoAnnotation` variants based on barcode size relative to screen. Use it to show a compact annotation from far away and a detailed one close-up.
+On SDK 8.7+, use `new Scandit.BarcodeArResponsiveAnnotation(barcode, annotationsByThreshold)` for multiple ranges. See [responsive annotations](../SKILL.md#responsive-annotations-87) for threshold selection and tap handling.
+
+The legacy example below uses two ranges. Each slot accepts a `BarcodeArInfoAnnotation` or `null`.
 
 ```javascript
 barcodeArView.annotationProvider = {
@@ -632,7 +634,7 @@ barcodeArView.annotationProvider = {
 };
 ```
 
-### BarcodeArResponsiveAnnotation properties
+### Legacy BarcodeArResponsiveAnnotation properties
 
 | Property | Type | Default | Description |
 |----------|------|---------|-------------|

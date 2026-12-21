@@ -23,6 +23,16 @@ Capacitor-specific gotchas worth flagging:
 - **Disable the mode while handling a scan**: the `didScan` callback blocks further frame processing on Capacitor. If you do any meaningful work (database lookup, navigation, network) inside `didScan`, set `barcodeCapture.isEnabled = false` first, perform the work, then re-enable. This is documented behavior on Capacitor specifically.
 - BarcodeCapture only renders on **native platforms** (iOS, Android). If your app also targets the web build of Capacitor, guard initialization with `Capacitor.isNativePlatform()`.
 
+## iOS dependencies with CocoaPods
+
+For a CocoaPods install or upgrade, keep existing sources and add any missing entries at the top of the Podfile before installing pods. The sources are `source 'https://github.com/Scandit/scandit-cocoapods-specs.git'` and `source 'https://cdn.cocoapods.org/'`. If a version is missing, confirm the requested pod version was published. Correct an invalid pin with the user. For a published version, run `pod repo update` and retry `pod install` in the Podfile directory. Source recovery requires no app, permission or other package manager changes. Skip this for Swift Package Manager.
+
+## Barcode Capture updates (8.7)
+
+Attach an `AdaptiveRecognitionServiceListener` to `BarcodeCapture` with `addAdaptiveRecognitionServiceListener`. Detach the same instance with `removeAdaptiveRecognitionServiceListener`. Keep the regular scanning listener for results. Await registration and removal.
+
+For debug logs, initialize the SDK and call `ScanditLogger.setLevel` before reproducing the issue. Then use `await ScanditLogger.writeLogs()` to get the exported path. Handle rejection if no records were stored or the path is unwritable.
+
 ## Intent Routing
 
 Based on the user's request, load the appropriate reference file before responding:

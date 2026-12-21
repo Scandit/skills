@@ -4,7 +4,7 @@ Label Capture (Smart Label Capture) extracts multiple fields from a single label
 
 On .NET MAUI you combine the cross-platform `Scandit.DataCapture.Core` / `Scandit.DataCapture.Barcode` / `Scandit.DataCapture.Label` APIs (a `DataCaptureContext`, a `Camera`, a `LabelCapture` mode, the listener / `SessionUpdated` event) with two MAUI-specific pieces: the generic **`<scandit:DataCaptureView>`** XAML control from `Scandit.DataCapture.Core.UI.Maui`, and a **`LabelCaptureBasicOverlay` created after the view's platform handler has attached** (`HandlerChanged`).
 
-The .NET binding differs from the native Swift/Kotlin SDKs in one big way: **there is no fluent `LabelCaptureSettings` builder chain.** You build each field with its own `.Builder()...Build("name")` factory, collect the fields into a list, wrap them in a `LabelDefinition`, and pass the definition(s) to `LabelCaptureSettings.Create(...)`.
+Use `LabelCaptureSettings.Create(...)` for a list. On SDK 8.7+, you can also pass a complete definition to `LabelCaptureSettings.Builder().AddLabel(definition).Build()`. Avoid native `buildFluent` syntax in C#.
 
 The examples below follow the structure of the official Scandit MAUI `LabelCaptureSimpleSample`: a `MainPage` (`ContentPage`) wired to a `MainPageViewModel` via `BindingContext`, with small services (`ICameraService`, `ILabelCaptureService`) owning the SDK objects, and `DataCaptureContext` / `Camera` registered through dependency injection in `MauiProgram.cs`. You can collapse this into a single `ContentPage.xaml.cs` for very small apps — the underlying SDK calls are the same.
 
@@ -155,7 +155,7 @@ Each field also has a unique **name** string you pass to `.Build("name")`. You u
 
 ## Step 2 — Build the label definition, settings, and the LabelCapture mode
 
-Build each field with its own `.Builder()...Build("name")` factory, collect them into a `List<LabelFieldDefinition>`, wrap them in a `LabelDefinition`, create the settings, and create the mode with `LabelCapture.Create`. **This is the part most often gotten wrong** — there is no `LabelCaptureSettings.builder()`/`addLabel()` chain.
+Build each field with its own `.Builder()...Build("name")` factory, collect them into a `List<LabelFieldDefinition>`, wrap them in a `LabelDefinition`, create the settings, and create the mode with `LabelCapture.Create`. Use `LabelCaptureSettings.Create(...)` for a list. On SDK 8.7+, you can also pass a complete definition to `LabelCaptureSettings.Builder().AddLabel(definition).Build()`. Avoid native `buildFluent` syntax in C#.
 
 A clean MAUI shape is a small service that owns the `LabelCapture` mode (injected `DataCaptureContext`):
 
@@ -588,7 +588,7 @@ After writing the integration code, show this checklist:
 
 1. **Four NuGet packages** — `Core`, `Core.Maui`, `Barcode`, `Label`. **No `Label.Maui`, no `label-text-models`.** Fetch the version from NuGet; don't guess.
 2. **Init = `ScanditLabelCapture.Initialize()` + `.UseScanditCore(c => c.AddDataCaptureView())`** in `MauiProgram.cs`. No `UseScanditLabel()`, no `UseScanditBarcode()`, no manual init in `MainApplication`/`AppDelegate`.
-3. **No settings builder** — build each field with `Type.Builder()...Build("name")`, collect into `List<LabelFieldDefinition>`, `LabelDefinition.Create(name, fields)`, `LabelCaptureSettings.Create(new List<LabelDefinition> { def })`.
+3. Use `LabelCaptureSettings.Create(...)` for a list. On SDK 8.7+, you can also pass a complete definition to `LabelCaptureSettings.Builder().AddLabel(definition).Build()`. Avoid native `buildFluent` syntax in C#.
 4. **`LabelCapture.Create(context, settings)`** — factory; the constructor is private.
 5. **Symbologies are PascalCase** from `Scandit.DataCapture.Barcode.Data`; `SetSymbologies` takes an `IList<Symbology>`.
 6. **`<scandit:DataCaptureView>` + `DataCaptureContext="{Binding DataCaptureContext}"`** — the binding is mandatory or the preview is black.

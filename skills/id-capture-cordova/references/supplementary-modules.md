@@ -1,5 +1,7 @@
 # ID Capture Add-On Capabilities (Cordova)
 
+For CocoaPods, check the sources and version recovery steps in [iOS dependencies with CocoaPods](../SKILL.md#ios-dependencies-with-cocoapods) before installing or upgrading.
+
 Three ID Capture capabilities ship as **separate Cordova plugins** because they bundle additional native models. The pattern is the same for all three:
 
 1. **Install the plugin** with `cordova plugin add` (this is what registers the native bridge — and on iOS, the corresponding pod).

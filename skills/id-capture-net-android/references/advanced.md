@@ -199,8 +199,7 @@ string documentCode = mrz?.DocumentCode ?? "";
 VizResult? viz = capturedId.Viz;
 string? issuingAuthority = viz?.IssuingAuthority;
 string? placeOfBirth = viz?.PlaceOfBirth;
-// NOTE: name / DOB / nationality / documentNumber are NOT on VizResult in .NET —
-// read them from the top-level capturedId instead.
+string? visualNationality = viz?.Nationality; // SDK 8.7+
 
 // PDF417 barcode (back of US/CA driver's licenses) — AAMVA fields:
 BarcodeResult? barcode = capturedId.Barcode;
@@ -248,8 +247,8 @@ this.overlay.RejectedBrush = IdCaptureOverlay.DefaultRejectedBrush;
 2. **Rejection rules are settings flags** that raise `OnIdRejected` with a matching `RejectionReason` — handle them.
 3. **Verification has no verifier class** — set `RejectForgedAamvaBarcodes` / `RejectInconsistentData` and read `capturedId.VerificationResult` (`AamvaBarcodeVerification` / `DataConsistency`).
 4. **Anonymize** with `AnonymizationMode` / `AddAnonymizedField` when you don't need every field.
-5. **Sub-results are `capturedId.Mrz` / `.Viz` / `.Barcode` / `.MobileDocument`**; read name/DOB/nationality/documentNumber from the **top-level** `CapturedId`, not from `Viz`.
-6. **No NFC / no deserializer / no `VisaDetails` / `PassportType` / `MobileDocumentDataElement`** on .NET Android.
+5. **Sub-results are `capturedId.Mrz` / `.Viz` / `.Barcode` / `.MobileDocument`**. Read resolved fields from `CapturedId`. For printed values on SDK 8.7+, use `capturedId.Viz?.DateOfBirth`, `Nationality` and `DocumentNumber`.
+6. **No NFC / no deserializer / no `CapturedId.VisaDetails`** on .NET Android.
 
 ## Where to go next
 

@@ -199,8 +199,7 @@ string documentCode = mrz?.DocumentCode ?? "";
 VizResult? viz = capturedId.Viz;
 string? issuingAuthority = viz?.IssuingAuthority;
 string? placeOfBirth = viz?.PlaceOfBirth;
-// NOTE: name / DOB / nationality / documentNumber are NOT on VizResult in .NET —
-// read them from the top-level capturedId instead.
+string? visualNationality = viz?.Nationality; // SDK 8.7+
 
 // PDF417 barcode (back of US/CA driver's licenses) — AAMVA fields:
 BarcodeResult? barcode = capturedId.Barcode;
@@ -267,9 +266,9 @@ this.dataCaptureView.AddOverlay(this.overlay);
 2. **Rejection rules are settings flags** that raise `OnIdRejected` with a matching `RejectionReason` — handle them and dispatch the message via `MainThread.BeginInvokeOnMainThread`.
 3. **Verification has no verifier class** — set `RejectForgedAamvaBarcodes` / `RejectInconsistentData` and read `capturedId.VerificationResult` (`AamvaBarcodeVerification` / `DataConsistency`).
 4. **Anonymize** with `AnonymizationMode` / `AddAnonymizedField` when you don't need every field.
-5. **Sub-results are `capturedId.Mrz` / `.Viz` / `.Barcode` / `.MobileDocument`**; read name/DOB/nationality/documentNumber from the **top-level** `CapturedId`, not from `Viz`.
+5. **Sub-results are `capturedId.Mrz` / `.Viz` / `.Barcode` / `.MobileDocument`**. Read resolved fields from `CapturedId`. For printed values on SDK 8.7+, use `capturedId.Viz?.DateOfBirth`, `Nationality` and `DocumentNumber`.
 6. **Document images are platform-typed** (`Bitmap?` / `UIImage?`) — guard with `#if ANDROID` / `#if IOS`. Scalar fields need no guard.
-7. **No NFC / no deserializer / no `VisaDetails` / `PassportType` / `MobileDocumentDataElement`** on .NET; no standalone `AamvaBarcodeVerifier` / `DataConsistencyVerifier`.
+7. **No NFC / no deserializer / no `CapturedId.VisaDetails`** on .NET; no standalone `AamvaBarcodeVerifier` / `DataConsistencyVerifier`.
 8. **European driving-license back decoding is not available on .NET** — the `DecodeBackOfEuropeanDrivingLicense` setting exists, but the decoded categories (`VizResult.DrivingLicenseDetails`) are not exposed on the .NET bindings; do not read them from the VIZ result.
 
 ## Where to go next

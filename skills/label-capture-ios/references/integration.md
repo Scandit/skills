@@ -112,7 +112,9 @@ If no whole-label factory fits, build the label from individual fields below —
 - `UnitPriceText(name:)` — unit price
 - `TotalPriceText(name:)` — total price
 
-> **Language limitation:** predefined text field builders ship with hardcoded `anchorRegex` keyword values in **English, French, and German** only (e.g. "EXP", "BBE", "DLC", "Poids", "Gewicht"). If the label uses anchor text in another language, the predefined builder will not match it. The workaround is to override the defaults via `.anchorRegexes(...)`:
+> Before SDK 8.7, prebuilt anchor keywords cover English, French and German only. For keywords outside the supported languages, override the anchor with `.anchorRegexes(...)`.
+>
+> Leave the language list on `LabelCaptureSettings` empty unless the user requests a restriction. The empty list preserves default recognition. SDK 8.7 supports only English and Spanish as explicit language selections. To restrict recognition to those two languages, use `try settings.setLanguages([.english, .spanish])`. A nonempty list limits prebuilt keyword and month patterns to the selected languages. Custom anchor and value regexes take precedence. Reapply settings to a running mode. For other anchor keywords, choose an override:
 >
 > - **Clear all defaults:** `.anchorRegexes([])` — the builder falls back to `valueRegex` alone.
 > - **Override with a target-language keyword:** `.anchorRegexes(["<keyword>"])`.
@@ -489,9 +491,9 @@ Every text field definition has two kinds of regex:
 - **`anchorRegex`** — identifies the *context* of the field on the label. It matches the keyword or phrase near the value (e.g. `"EXP"`, `"BBE"`, `"Best Before"`). The SDK uses this to locate which part of the label contains this field, especially when multiple fields could otherwise match the same value pattern.
 - **`valueRegex`** — validates the *content* of the field. It matches the actual data to extract (e.g. `"\\d{2}/\\d{2}/\\d{4}"` for a date).
 
-**Pre-built field builders ship with default anchor and value regexes** tuned for their field type and the supported languages (English, French, German). You can override them with `.anchorRegex("pattern")` / `.anchorRegexes(["p1", "p2"])` and `.valueRegex("pattern")` / `.valueRegexes(["p1", "p2"])`.
+**Pre-built field builders ship with default anchor and value regexes** tuned for their field type and the selected languages on SDK 8.7. You can override them with `.anchorRegex("pattern")` / `.anchorRegexes(["p1", "p2"])` and `.valueRegex("pattern")` / `.valueRegexes(["p1", "p2"])`.
 
-**Clearing or overriding the default anchorRegex** — pass an explicit array to `.anchorRegexes(...)`. Use this when the label has no consistent anchor keyword near the field, or when the keyword is in a language other than English/French/German:
+**Clearing or overriding the default anchorRegex** — pass an explicit array to `.anchorRegexes(...)`. Use this when the label has no consistent anchor keyword near the field, or when the keyword falls outside the active language patterns:
 
 ```swift
 ExpiryDateText(name: "Expiry Date")

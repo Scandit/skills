@@ -26,6 +26,12 @@ Android-specific gotchas worth flagging:
 - Request the `CAMERA` permission at runtime before the first scan; the manifest declaration alone is not sufficient.
 - `DataCaptureView.newInstance(this, dataCaptureContext)` creates the camera preview widget. In an Activity, pass it to `setContentView(dataCaptureView)`. In a Fragment, add it to the view hierarchy programmatically.
 
+## Barcode Capture updates (8.7)
+
+Attach an `AdaptiveRecognitionServiceListener` to `BarcodeCapture` with `addAdaptiveRecognitionServiceListener`. Detach the same instance with `removeAdaptiveRecognitionServiceListener`. Keep the regular scanning listener for results.
+
+For Han Xin Code enable `Symbology.HAN_XIN`. Check `camera.isTorchLevelAvailable` before changing `CameraSettings.torchLevel`.
+
 ## Intent Routing
 
 Based on the user's request, load the appropriate reference file before responding:

@@ -491,7 +491,9 @@ All three types take only the `Barcode` in the constructor (no `context`).
 
 `BarcodeArPopoverAnnotationButton(ScanditIcon icon, string text)`: `Text` (get), `TextSize` (get/set), `Typeface` (get/set), `TextColor` (get/set), `Enabled` (get/set), `Icon` (get).
 
-**`BarcodeArResponsiveAnnotation`** (available since `dotnet.ios=8.0`) — wraps two `BarcodeArInfoAnnotation` variations and switches between them based on how large the barcode appears on screen. It is also in the `Scandit.DataCapture.Barcode.Ar.UI.Annotations` namespace.
+Since 8.7, `new BarcodeArResponsiveAnnotation(barcode, annotationsByThreshold)` accepts an `IDictionary<float, IBarcodeArAnnotation?>` of area-ratio upper bounds. Use info, status icon or popover variations, or `null` to hide a range. See the responsive annotation guidance in `SKILL.md` for interaction limits.
+
+**`BarcodeArResponsiveAnnotation`** (available since `dotnet.ios=8.0`) in the legacy example below wraps two `BarcodeArInfoAnnotation` variations and switches between them based on how large the barcode appears on screen. It is also in the `Scandit.DataCapture.Barcode.Ar.UI.Annotations` namespace.
 
 ```csharp
 using Scandit.DataCapture.Barcode.Ar.UI.Annotations;
@@ -517,7 +519,7 @@ var annotation = new BarcodeArResponsiveAnnotation(barcode, closeUp, farAway);
 BarcodeArResponsiveAnnotation.Threshold = 0.1f;
 ```
 
-The constructor is `BarcodeArResponsiveAnnotation(Barcode barcode, BarcodeArInfoAnnotation? closeUpAnnotation, BarcodeArInfoAnnotation? farAwayAnnotation)`. Either annotation may be `null` to show nothing for that variation.
+The legacy constructor is `BarcodeArResponsiveAnnotation(Barcode barcode, BarcodeArInfoAnnotation? closeUpAnnotation, BarcodeArInfoAnnotation? farAwayAnnotation)`. Either annotation may be `null` to show nothing for that variation.
 
 | Member | Type | Description |
 |--------|------|-------------|

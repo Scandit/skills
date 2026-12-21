@@ -1,5 +1,7 @@
 # BarcodeCapture React Native Integration Guide
 
+For CocoaPods, check the sources and version recovery steps in [iOS dependencies with CocoaPods](../SKILL.md#ios-dependencies-with-cocoapods) before installing or upgrading.
+
 BarcodeCapture is the single-scan capture mode in the Scandit Data Capture SDK. Unlike SparkScan, it does **not** ship a pre-built UI — you wire up a `DataCaptureView`, attach a `BarcodeCaptureOverlay` for the recognized-barcode highlight, and drive the camera (frame source) yourself. Use BarcodeCapture when you need full control over the scanning surface (custom layouts, custom viewfinders, location selection, etc.).
 
 > **Language note**: Examples below use TypeScript (`.tsx`) because it is the default for React Native templates. For plain JavaScript projects, drop the type annotations and keep the same imports and structure.

@@ -34,6 +34,21 @@ Web-specific gotchas worth flagging:
 - When the SDK is loaded from a CDN, pin one exact version (for example `@8.6.1`) in every URL: the import map and `libraryLocation`. A floating `@8` lets the JavaScript and the engine resolve to different releases, which breaks start-up.
 - Do not add a `visibilitychange` handler: the view already stops the camera while the page is hidden and resumes it when the page is visible again.
 - `DataCaptureContext.forLicenseKey()` is idempotent, so calling it again is safe. After `context.dispose()`, call `forLicenseKey()` again and set `BarcodeAr` and `BarcodeArView` up again before `start()`: `start()` alone does not restart a disposed context.
+- If the app sends a Content Security Policy (CSP), do not write one from memory: the sources the SDK needs depend on the SDK version. Fetch [Content Security Policy](https://docs.scandit.com/sdks/web/add-sdk/#content-security-policy) and use the policy there, adding only the app's own sources.
+
+## Responsive annotations (8.7)
+
+Use `BarcodeArResponsiveAnnotation.create(barcode, annotationsByThreshold)` for multiple ranges. Map barcode-to-view area ratios to annotations. For example, use 0.02 for a distant status icon, 0.1 for an info annotation and 1.0 for close-up detail. The smallest matching upper bound wins (inclusive). A null slot hides the annotation in that range. The deprecated Web overload `BarcodeArResponsiveAnnotation.create(barcode, closeUp, farAway)` accepts any `BarcodeArAnnotation` or `null` in either slot, subject to the nesting restriction below.
+
+Never nest responsive annotations. Handle interaction on the active inner type, using info taps for info annotations and button taps for popovers. Return a `BarcodeArPopoverAnnotation` directly from the provider for backdrop, exclusive visibility and normal tap handling.
+
+Keep variations in normal CSS flow. The view reads the closest variation’s trigger once. Set `annotationTrigger` on the wrapper when defaults differ. An embedded popover can leave an unrelated top-level popover’s backdrop visible after dismissal.
+
+## Barcode filtering and uniqueness (8.7)
+
+Use `setBarcodeFilter` with a `BarcodeArFilter` whose synchronous `filterBarcodes` returns a subset of its input. The worker has no closures or browser globals. Return an empty array to hide all. Throws or invalid return types leave all visible.
+
+`BarcodeArSettings.expectsOnlyUniqueBarcodes` defaults to `false`. Enable it only when values are unique.
 
 ## Intent Routing
 
@@ -74,4 +89,5 @@ Direct users to the right resource based on their question:
 |---|---|
 | Get Started | [Get Started](https://docs.scandit.com/sdks/web/matrixscan-ar/get-started/) · [Simple Sample](https://github.com/Scandit/datacapture-web-samples/tree/master/03_Advanced_Batch_Scanning_Samples/01_Batch_Scanning_and_AR_Info_Lookup/MatrixScanARSimpleSample) |
 | Multithreading / COOP+COEP headers | [Improve Runtime Performance](https://docs.scandit.com/sdks/web/matrixscan/get-started/#improve-runtime-performance-by-enabling-browser-multithreading) |
+| Content Security Policy (CSP) | [Content Security Policy](https://docs.scandit.com/sdks/web/add-sdk/#content-security-policy) |
 | Full API reference | [BarcodeAr API](https://docs.scandit.com/data-capture-sdk/web/barcode-capture/api.html) |

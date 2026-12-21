@@ -150,6 +150,27 @@ val viewSettings = SparkScanViewSettings().apply {
 sparkScanView = SparkScanView.newInstance(parentView, dataCaptureContext, sparkScan, viewSettings)
 ```
 
+## Continuous Scanning with a Persistent Preview
+
+After a trigger press, continuous scanning accepts successive items until scanning pauses or times out (`inactiveStateTimeout`). The persistent preview stays visible between scans and can dim until the trigger collapses (`triggerButtonCollapseTimeout`).
+
+Check the app's native Android SDK version. On 8.5.0 and later, set both behaviors directly on `SparkScanViewSettings` before creating the view.
+
+```kotlin
+import com.scandit.datacapture.barcode.spark.ui.SparkScanPreviewBehavior
+import com.scandit.datacapture.barcode.spark.ui.SparkScanScanningBehavior
+
+val viewSettings = SparkScanViewSettings().apply {
+    scanningBehavior = SparkScanScanningBehavior.CONTINUOUS
+    previewBehavior = SparkScanPreviewBehavior.PERSISTENT
+}
+sparkScanView = SparkScanView.newInstance(parentView, dataCaptureContext, sparkScan, viewSettings)
+```
+
+On 8.5.0 and later, the two setters preserve the current mode. If the app assigns `defaultScanningMode` for Aim-to-Scan, set both behaviors **after** that assignment. Assigning the mode last would overwrite both values.
+
+On 7.x through 8.4.x, import `com.scandit.datacapture.barcode.spark.ui.SparkScanScanningMode` and use `defaultScanningMode = SparkScanScanningMode.Default(SparkScanScanningBehavior.CONTINUOUS, SparkScanPreviewBehavior.PERSISTENT)`. For Aim-to-Scan, pass the same two arguments to `SparkScanScanningMode.Target`.
+
 ## Aim-to-Scan (Target Mode)
 
 For precise scanning in crowded environments:
